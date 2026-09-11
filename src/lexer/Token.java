@@ -2,7 +2,7 @@ package lexer;
 
 import java.util.Objects;
 
-// Токена класс
+// Класс токена
 public final class Token {
 
     // Тип токена
@@ -17,21 +17,17 @@ public final class Token {
     // Распарсенное значение
     private final Object value;
 
+    // Номер строки (для вывода ошибок)
     private final int line;
-    private final int column;
 
-    public Token(TokenType type, int id, String lexeme, Object value, int line, int column) {
+    public Token(TokenType type, String lexeme, Object value, int line) {
         this.type = type;
-        this.id = id;
+        this.id = type.getId();
         this.lexeme = lexeme;
         this.value = value;
         this.line = line;
-        this.column = column;
     }
 
-    public Token(TokenType type, String lexeme, Object value, int line, int column) {
-        this(type, type.getId(), lexeme, value, line, column);
-    }
 
     public TokenType getType() {
         return type;
@@ -53,18 +49,14 @@ public final class Token {
         return line;
     }
 
-    public int getColumn() {
-        return column;
-    }
-
     @Override
     public String toString() {
         String valStr = (value == null) ? "null" : value.toString();
-        return String.format("[%s (%d)] %-10s | val: %-20s | at %d:%d",
-                type, id, "'" + lexeme + "'", valStr, line, column);
+        return String.format("[%s (%d)] %-10s | val: %-20s | at line %d",
+                type, id, "'" + lexeme + "'", valStr, line);
     }
 
-// Для тестов в основном
+    // Для тестов в основном
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -72,7 +64,6 @@ public final class Token {
         Token token = (Token) o;
         return id == token.id &&
                 line == token.line &&
-                column == token.column &&
                 type == token.type &&
                 Objects.equals(lexeme, token.lexeme) &&
                 Objects.equals(value, token.value);
@@ -80,6 +71,6 @@ public final class Token {
 
     @Override
     public int hashCode() {
-        return Objects.hash(type, id, lexeme, value, line, column);
+        return Objects.hash(type, id, lexeme, value, line);
     }
 }

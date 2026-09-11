@@ -10,7 +10,7 @@ public enum TokenType {
 
     TRUE(19), FALSE(20), NONE(21),
 
-    TYPE_INT(22), TYPE_REAL(23), TYPE_BOOL(24), TYPE_STRING(25), TYPE_ARRAY(26), TYPE_TUPLE(27),
+    TYPE_INT(22), TYPE_REAL(23), TYPE_BOOL(24), TYPE_STRING(25), TYPE_ARRAY(26), TYPE_TUPLE(27), TYPE_FUNC(28),
 
     IDENT(30),       // Имя переменной
     INT_LIT(31),     // Целое число
