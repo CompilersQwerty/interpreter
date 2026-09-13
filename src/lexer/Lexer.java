@@ -177,20 +177,26 @@ public class Lexer {
         while (isDigit(peek())) {
             advance();
         }
-        // Проверяем на вещественное число (например, 3.14)
+
         if (peek() == '.' && isDigit(peekNext())) {
             advance(); // съедаем точку
             while (isDigit(peek())) {
                 advance();
             }
-            String text = source.substring(start, current);
+        }
+
+        char nextChar = peek();
+        if (isAlpha(nextChar)) {
+            throw new LexerException(line, "Invalid character '" + nextChar + "' after number");
+        }
+
+        String text = source.substring(start, current);
+        if (text.contains(".")) {
             addToken(TokenType.REAL_LIT, Double.parseDouble(text));
         } else {
-            String text = source.substring(start, current);
             addToken(TokenType.INT_LIT, Integer.parseInt(text));
         }
     }
-
     private void scanString(char quote) {
         while (peek() != quote && !isAtEnd()) {
             if (peek() == '\n') line++;
