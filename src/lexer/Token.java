@@ -52,7 +52,7 @@ public final class Token {
     @Override
     public String toString() {
         String valStr = (value == null) ? "null" : value.toString();
-        return String.format("[%s (%d)] %-10s | val: %-20s | at line %d",
+        return String.format("[%s (%d)] %s | val: %s | at line %d",
                 type, id, "'" + lexeme + "'", valStr, line);
     }
 

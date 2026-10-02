@@ -24,4 +24,15 @@ printed to the console.
 javac -d out src/Main.java src/lexer/*.java
 java -cp out Main test.dyn
 ```
+## Syntax analyzer
+Сейчас есть только его скелет, скорее позвоночник даже
+Идея - читаем исходный файл, отправляем в лексер (адаптер лексера), он создает массив лексем и по 1 кормит ими Bison (через интерфейс),
+тот выполняет необходимые методы, которые мы указываем в parser.y на нужные конструкции (пока только сложение, и то не факт, что верное, я просто пытался все это завести)
+они строят дерево, которое в конце и печатается
+
+Для работы нужно скачать bison
+'sudo apt install bison' в линуксе или wsl
+запуск : 'bison --language=java parser.y'
+он создаст (обновит) файл Parser.java в соответсвии с 'parser.y'
+потом просто запускаем проект, он выведет дерево для програмы 'test.dyn' - INPUT_FILE  из Main
 Where test.dyn is the name of the file containing the code.

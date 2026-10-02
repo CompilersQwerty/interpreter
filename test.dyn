@@ -1,15 +1,2 @@
-var x := 428
-var y := 3.14;
-
-if x > 10 =>
-    print "Hello, Project D!"
-end
-
-var arr := [1, 2, 3]
-for i in 1..3 loop
-    print i
-end
-
-var square := func(x) => x * x end
-print square(6)
-print square is func
+2 + 3;
+3 + 4;

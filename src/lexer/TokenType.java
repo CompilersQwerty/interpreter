@@ -32,7 +32,7 @@ public enum TokenType {
     LBRACK(72), RBRACK(73),   // [ ]
     LBRACE(74), RBRACE(75),   // { }
 
-    EOF(99);
+    EOF(0);
 
     private final int id;
 

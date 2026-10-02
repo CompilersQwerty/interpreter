@@ -1,40 +1,54 @@
+
 import lexer.Lexer;
-import lexer.Token;
+import tree.Program;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.List;
 
 public class Main {
+    private static final String INPUT_FILE = "test.dyn";
+
     public static void main(String[] args) {
-        if (args.length == 0) {
-            System.err.println("Ошибка: Не указан файл с исходным кодом.");
-            System.err.println("Использование: java projectd.Main <путь_к_файлу.dyn>");
-            System.exit(1);
-        }
-
-        String filePath = args[0];
-        Path path = Paths.get(filePath);
-
-        String sourceCode;
+        // Читаем файл
+        Path path = Paths.get(INPUT_FILE);
+        String code;
         try {
-            sourceCode = Files.readString(path);
-        } catch (Exception e) {
-            System.err.println("Ошибка при чтении файла '" + filePath + "': " + e.getMessage());
-            System.exit(1);
+            code = Files.readString(path);
+        } catch (java.io.IOException e) {
+            System.err.println("Ошибка чтения файла '" + INPUT_FILE + "': " + e.getMessage());
+            System.err.println("Убедись, что файл лежит в корне проекта (рядом с папкой src).");
             return;
         }
 
-        System.out.println("Лексический анализ начался" + filePath);
+        System.out.println("Исходный код из " + INPUT_FILE);
+        System.out.println(code);
+        System.out.println("Начало парсинга\n");
 
-        Lexer lexer = new Lexer(sourceCode);
-        List<Token> tokens = lexer.scanTokens();
+        // Создаём Лексер и читаем токены
+        Lexer lexer = new Lexer(code);
+        // Cоздаём адаптер-лексер для парсера
+        MyLexer myLexer = new MyLexer(lexer);
 
-        for (Token token : tokens) {
-            System.out.println(token);
+
+        // Создаём сгенерированный Bison парсер
+        Parser parser = new Parser(myLexer);
+
+        boolean success;
+        try {
+            success = parser.parse();
+        } catch (java.io.IOException e) {
+            System.err.println("Ошибка при парсинге: " + e.getMessage());
+            return;
+        }
+        // Получаем непосредственно дерево
+        if (success && myLexer.parseResult instanceof Program) {
+            Program astRoot = (Program) myLexer.parseResult;
+            System.out.println("Распарсили успешно, дерево:");
+            astRoot.print(0);
+        } else {
+            System.out.println("Ошибка парсинга");
         }
 
-        System.out.println("Лексический анализ завершен");
     }
 }

@@ -11,7 +11,7 @@ public class Lexer {
     private int start = 0;   // Начало текущей лексемы
     private int current = 0; // Текущая позиция чтения
     private int line = 1;    // Номер текущей строки
-
+    private int tokenIndex = 0; // Номер текущего токена для отдачи его в аBison
     // Словарь ключевых слов для быстрого поиска
     private static final Map<String, TokenType> KEYWORDS = Map.ofEntries(
             Map.entry("var", TokenType.VAR), Map.entry("func", TokenType.FUNC),
@@ -113,8 +113,6 @@ public class Lexer {
         }
     }
 
-    // ==================== Специфичные сканеры ====================
-
     private void scanIdentifier() {
         while (isAlphaNumeric(peek())) {
             advance();
@@ -154,13 +152,10 @@ public class Lexer {
 
         char nextChar = source.charAt(lookahead);
 
-        if (nextChar == '(') {
+        if (nextChar == '(' || nextChar == '=') {
             return true;
         }
 
-        if (nextChar == '=') {
-            return true;
-        }
 
         // 3. Если дальше идет слово "is", это func is ... end
         if (source.startsWith("is", lookahead)) {
@@ -219,8 +214,10 @@ public class Lexer {
             TokenType lastType = tokens.get(tokens.size() - 1).getType();
 
             if (lastType == TokenType.SEMICOLON) {
+                line++;
                 return;
             }
+
             // Если предыдущий токен может завершать выражение, вставляем SEMICOLON
             if (lastType == TokenType.IDENT || lastType == TokenType.INT_LIT ||
                     lastType == TokenType.REAL_LIT || lastType == TokenType.STRING_LIT ||
@@ -282,4 +279,7 @@ public class Lexer {
     private boolean isAlphaNumeric(char c) {
         return isAlpha(c) || isDigit(c);
     }
+
+
+
 }
