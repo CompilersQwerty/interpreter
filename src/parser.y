@@ -1,6 +1,6 @@
 %{
     import tree.Program;
-    import tree.Expr;
+    import tree.Interface.Expr;
     import tree.IntLiteral;
     import tree.BinaryExpr;
 %}
