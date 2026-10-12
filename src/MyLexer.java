@@ -1,4 +1,3 @@
-/*
 import lexer.Lexer;
 import lexer.Token;
 import java.util.List;
@@ -19,7 +18,6 @@ public class MyLexer implements Parser.Lexer {
         }
 
         Token t = tokens.get(tokenIndex++);
-
         currentLVal = t.getValue();
         return t.getId();
     }
@@ -39,5 +37,3 @@ public class MyLexer implements Parser.Lexer {
         }
     }
 }
-
- */
