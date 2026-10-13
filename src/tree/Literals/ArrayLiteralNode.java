@@ -7,7 +7,7 @@ import tree.Interface.Visitor;
 import java.util.List;
 
 /**
- * Литерал массива.
+ * Литерал массива
  * Примеры: [1, 2, 3], []
  */
 public class ArrayLiteralNode implements ExpressionNode {

@@ -6,7 +6,7 @@ import tree.Interface.StatementNode;
 import tree.Interface.Visitor;
 
 /**
- * Короткий условный оператор: if ... => ... end
+ * Короткий условный оператор: if ... => ...
  */
 public class IfShortNode implements StatementNode {
     private final ExpressionNode condition;

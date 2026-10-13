@@ -5,7 +5,7 @@ import tree.Interface.FuncBodyNode;
 import tree.Interface.Visitor;
 
 /**
- * Тело функции в формате: is Body end
+ * Нода для тела функции в формате: is Body end
  */
 public class FuncBodyBlockNode implements FuncBodyNode {
     private final BlockNode body;

@@ -4,7 +4,7 @@ import tree.Interface.ExpressionNode;
 import tree.Interface.Visitor;
 
 /**
- * Узел бинарной операции.
+ * Нода для бинарной операции
  * Примеры: a + b, x < 10, flag and true
  */
 public class BinaryOpNode implements ExpressionNode {

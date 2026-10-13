@@ -36,7 +36,7 @@
 
 
 /* First part of user prologue.  */
-/* "src/parser.y":1  */
+/* "parser.y":1  */
 
     import java.util.ArrayList;
     import java.util.List;
@@ -48,14 +48,14 @@
     import tree.References.*;
     import tree.Statements.*;
 
-/* "src/Parser.java":52  */
+/* "parser.java":52  */
 
 
 import java.text.MessageFormat;
 import java.util.ArrayList;
 
 /**
- * A Bison parser, automatically generated from <tt>src/parser.y</tt>.
+ * A Bison parser, automatically generated from <tt>parser.y</tt>.
  *
  * @author LALR (1) parser skeleton written by Paolo Bonzini.
  */
@@ -672,7 +672,7 @@ class Parser
       {
           case 2: /* program: statements  */
   if (yyn == 2)
-    /* "src/parser.y":130  */
+    /* "parser.y":131  */
       {
           yyval = new ProgramNode(Parser.<List<StatementNode>>cast(((Object)(yystack.valueAt (0)))));
           ((MyLexer) yylexer).parseResult = yyval;
@@ -682,699 +682,713 @@ class Parser
 
   case 3: /* statements: %empty  */
   if (yyn == 3)
-    /* "src/parser.y":138  */
+    /* "parser.y":139  */
       { yyval = new ArrayList<StatementNode>(); };
   break;
 
 
   case 4: /* statements: statements statement SEMICOLON  */
   if (yyn == 4)
-    /* "src/parser.y":140  */
+    /* "parser.y":141  */
       { Parser.<List<StatementNode>>cast(((Object)(yystack.valueAt (2)))).add(Parser.<StatementNode>cast(((Object)(yystack.valueAt (1))))); yyval = ((Object)(yystack.valueAt (2))); };
   break;
 
 
   case 5: /* statements: statements statement  */
   if (yyn == 5)
-    /* "src/parser.y":142  */
+    /* "parser.y":143  */
       { Parser.<List<StatementNode>>cast(((Object)(yystack.valueAt (1)))).add(Parser.<StatementNode>cast(((Object)(yystack.valueAt (0))))); yyval = ((Object)(yystack.valueAt (1))); };
   break;
 
 
   case 6: /* statement: declaration  */
   if (yyn == 6)
-    /* "src/parser.y":146  */
+    /* "parser.y":147  */
                     { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 7: /* statement: assignment  */
   if (yyn == 7)
-    /* "src/parser.y":147  */
+    /* "parser.y":148  */
                     { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 8: /* statement: if_stmt  */
   if (yyn == 8)
-    /* "src/parser.y":148  */
+    /* "parser.y":149  */
                     { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 9: /* statement: ifshort_stmt  */
   if (yyn == 9)
-    /* "src/parser.y":149  */
+    /* "parser.y":150  */
                     { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 10: /* statement: loop_stmt  */
   if (yyn == 10)
-    /* "src/parser.y":150  */
+    /* "parser.y":151  */
                     { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 11: /* statement: while_stmt  */
   if (yyn == 11)
-    /* "src/parser.y":151  */
+    /* "parser.y":152  */
                     { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 12: /* statement: exit_stmt  */
   if (yyn == 12)
-    /* "src/parser.y":152  */
+    /* "parser.y":153  */
                     { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 13: /* statement: return_stmt  */
   if (yyn == 13)
-    /* "src/parser.y":153  */
+    /* "parser.y":154  */
                     { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 14: /* statement: print_stmt  */
   if (yyn == 14)
-    /* "src/parser.y":154  */
+    /* "parser.y":155  */
                     { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 15: /* declaration: VAR vardef_list  */
   if (yyn == 15)
-    /* "src/parser.y":159  */
+    /* "parser.y":160  */
       { yyval = new DeclarationNode(Parser.<List<VarDefNode>>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 16: /* vardef_list: vardef  */
   if (yyn == 16)
-    /* "src/parser.y":164  */
+    /* "parser.y":165  */
       { List<VarDefNode> l = new ArrayList<>(); l.add(Parser.<VarDefNode>cast(((Object)(yystack.valueAt (0))))); yyval = l; };
   break;
 
 
   case 17: /* vardef_list: vardef_list COMMA vardef  */
   if (yyn == 17)
-    /* "src/parser.y":166  */
+    /* "parser.y":167  */
       { Parser.<List<VarDefNode>>cast(((Object)(yystack.valueAt (2)))).add(Parser.<VarDefNode>cast(((Object)(yystack.valueAt (0))))); yyval = ((Object)(yystack.valueAt (2))); };
   break;
 
 
   case 18: /* vardef: IDENT  */
   if (yyn == 18)
-    /* "src/parser.y":171  */
+    /* "parser.y":172  */
       { yyval = new VarDefNode(Parser.<String>cast(((Object)(yystack.valueAt (0)))), null); };
   break;
 
 
   case 19: /* vardef: IDENT ASSIGN expression  */
   if (yyn == 19)
-    /* "src/parser.y":173  */
+    /* "parser.y":174  */
       { yyval = new VarDefNode(Parser.<String>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 20: /* assignment: reference ASSIGN expression  */
   if (yyn == 20)
-    /* "src/parser.y":178  */
+    /* "parser.y":179  */
       { yyval = new AssignmentNode(Parser.<ReferenceNode>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 21: /* if_stmt: IF expression THEN body END  */
   if (yyn == 21)
-    /* "src/parser.y":183  */
+    /* "parser.y":184  */
       { yyval = new IfNode(Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (3)))), Parser.<BlockNode>cast(((Object)(yystack.valueAt (1)))), null); };
   break;
 
 
   case 22: /* if_stmt: IF expression THEN body ELSE body END  */
   if (yyn == 22)
-    /* "src/parser.y":185  */
+    /* "parser.y":186  */
       { yyval = new IfNode(Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (5)))), Parser.<BlockNode>cast(((Object)(yystack.valueAt (3)))), Parser.<BlockNode>cast(((Object)(yystack.valueAt (1))))); };
   break;
 
 
   case 23: /* ifshort_stmt: IF expression ARROW body  */
   if (yyn == 23)
-    /* "src/parser.y":190  */
+    /* "parser.y":191  */
       { yyval = new IfShortNode(Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (2)))), Parser.<BlockNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 24: /* while_stmt: WHILE expression LOOP body END  */
   if (yyn == 24)
-    /* "src/parser.y":195  */
+    /* "parser.y":196  */
       { yyval = new WhileLoopNode(Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (3)))), Parser.<BlockNode>cast(((Object)(yystack.valueAt (1))))); };
   break;
 
 
   case 25: /* loop_stmt: for_header LOOP body END  */
   if (yyn == 25)
-    /* "src/parser.y":200  */
+    /* "parser.y":201  */
       { yyval = new ForLoopNode(Parser.<ForHeaderNode>cast(((Object)(yystack.valueAt (3)))), Parser.<BlockNode>cast(((Object)(yystack.valueAt (1))))); };
   break;
 
 
   case 26: /* loop_stmt: LOOP body END  */
   if (yyn == 26)
-    /* "src/parser.y":202  */
+    /* "parser.y":203  */
       { yyval = new ForLoopNode(null, Parser.<BlockNode>cast(((Object)(yystack.valueAt (1))))); };
   break;
 
 
   case 27: /* for_header: FOR expression  */
   if (yyn == 27)
-    /* "src/parser.y":207  */
+    /* "parser.y":208  */
       { yyval = new ForHeaderNode(null, Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0)))), null); };
   break;
 
 
   case 28: /* for_header: FOR expression DDOT expression  */
   if (yyn == 28)
-    /* "src/parser.y":209  */
+    /* "parser.y":210  */
       { yyval = new ForHeaderNode(null, Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 29: /* for_header: FOR IDENT IN expression  */
   if (yyn == 29)
-    /* "src/parser.y":211  */
+    /* "parser.y":212  */
       { yyval = new ForHeaderNode(Parser.<String>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0)))), null); };
   break;
 
 
   case 30: /* for_header: FOR IDENT IN expression DDOT expression  */
   if (yyn == 30)
-    /* "src/parser.y":213  */
+    /* "parser.y":214  */
       { yyval = new ForHeaderNode(Parser.<String>cast(((Object)(yystack.valueAt (4)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 31: /* exit_stmt: EXIT  */
   if (yyn == 31)
-    /* "src/parser.y":218  */
+    /* "parser.y":219  */
       { yyval = new ExitNode(); };
   break;
 
 
   case 32: /* return_stmt: RETURN  */
   if (yyn == 32)
-    /* "src/parser.y":223  */
+    /* "parser.y":224  */
       { yyval = new ReturnNode(null); };
   break;
 
 
   case 33: /* return_stmt: RETURN expression  */
   if (yyn == 33)
-    /* "src/parser.y":225  */
+    /* "parser.y":226  */
       { yyval = new ReturnNode(Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 34: /* print_stmt: PRINT expr_list  */
   if (yyn == 34)
-    /* "src/parser.y":230  */
+    /* "parser.y":231  */
       { yyval = new PrintNode(Parser.<List<ExpressionNode>>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 35: /* expr_list: expression  */
   if (yyn == 35)
-    /* "src/parser.y":235  */
+    /* "parser.y":236  */
       { List<ExpressionNode> l = new ArrayList<>(); l.add(Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); yyval = l; };
   break;
 
 
   case 36: /* expr_list: expr_list COMMA expression  */
   if (yyn == 36)
-    /* "src/parser.y":237  */
+    /* "parser.y":238  */
       { Parser.<List<ExpressionNode>>cast(((Object)(yystack.valueAt (2)))).add(Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); yyval = ((Object)(yystack.valueAt (2))); };
   break;
 
 
   case 37: /* body: statements  */
   if (yyn == 37)
-    /* "src/parser.y":242  */
+    /* "parser.y":243  */
       { yyval = new BlockNode(Parser.<List<StatementNode>>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 38: /* expression: relation  */
   if (yyn == 38)
-    /* "src/parser.y":247  */
+    /* "parser.y":248  */
       { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 39: /* expression: expression OR expression  */
   if (yyn == 39)
-    /* "src/parser.y":249  */
+    /* "parser.y":250  */
       { yyval = new BinaryOpNode("or", Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 40: /* expression: expression AND expression  */
   if (yyn == 40)
-    /* "src/parser.y":251  */
+    /* "parser.y":252  */
       { yyval = new BinaryOpNode("and", Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 41: /* expression: expression XOR expression  */
   if (yyn == 41)
-    /* "src/parser.y":253  */
+    /* "parser.y":254  */
       { yyval = new BinaryOpNode("xor", Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 42: /* relation: factor  */
   if (yyn == 42)
-    /* "src/parser.y":258  */
+    /* "parser.y":259  */
       { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 43: /* relation: relation EQ factor  */
   if (yyn == 43)
-    /* "src/parser.y":259  */
+    /* "parser.y":260  */
                            { yyval = new BinaryOpNode("=",  Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 44: /* relation: relation NEQ factor  */
   if (yyn == 44)
-    /* "src/parser.y":260  */
+    /* "parser.y":261  */
                            { yyval = new BinaryOpNode("/=", Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 45: /* relation: relation LT factor  */
   if (yyn == 45)
-    /* "src/parser.y":261  */
+    /* "parser.y":262  */
                            { yyval = new BinaryOpNode("<",  Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 46: /* relation: relation LE factor  */
   if (yyn == 46)
-    /* "src/parser.y":262  */
+    /* "parser.y":263  */
                            { yyval = new BinaryOpNode("<=", Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 47: /* relation: relation GT factor  */
   if (yyn == 47)
-    /* "src/parser.y":263  */
+    /* "parser.y":264  */
                            { yyval = new BinaryOpNode(">",  Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 48: /* relation: relation GE factor  */
   if (yyn == 48)
-    /* "src/parser.y":264  */
+    /* "parser.y":265  */
                            { yyval = new BinaryOpNode(">=", Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 49: /* factor: term  */
   if (yyn == 49)
-    /* "src/parser.y":269  */
+    /* "parser.y":270  */
       { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 50: /* factor: factor PLUS term  */
   if (yyn == 50)
-    /* "src/parser.y":271  */
+    /* "parser.y":272  */
       { yyval = new BinaryOpNode("+", Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 51: /* factor: factor MINUS term  */
   if (yyn == 51)
-    /* "src/parser.y":273  */
+    /* "parser.y":274  */
       { yyval = new BinaryOpNode("-", Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 52: /* term: unary  */
   if (yyn == 52)
-    /* "src/parser.y":278  */
+    /* "parser.y":279  */
       { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 53: /* term: term STAR unary  */
   if (yyn == 53)
-    /* "src/parser.y":280  */
+    /* "parser.y":281  */
       { yyval = new BinaryOpNode("*", Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 54: /* term: term SLASH unary  */
   if (yyn == 54)
-    /* "src/parser.y":282  */
+    /* "parser.y":283  */
       { yyval = new BinaryOpNode("/", Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 55: /* unary: primary  */
   if (yyn == 55)
-    /* "src/parser.y":287  */
+    /* "parser.y":288  */
       { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 56: /* unary: reference  */
   if (yyn == 56)
-    /* "src/parser.y":289  */
+    /* "parser.y":290  */
       { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 57: /* unary: reference IS type_indicator  */
   if (yyn == 57)
-    /* "src/parser.y":291  */
+    /* "parser.y":292  */
       { yyval = new IsTypeNode(Parser.<ReferenceNode>cast(((Object)(yystack.valueAt (2)))), Parser.<TypeIndicator>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 58: /* unary: PLUS primary  */
   if (yyn == 58)
-    /* "src/parser.y":293  */
+    /* "parser.y":294  */
       { yyval = new UnaryOpNode("+", Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 59: /* unary: MINUS primary  */
   if (yyn == 59)
-    /* "src/parser.y":295  */
+    /* "parser.y":296  */
       { yyval = new UnaryOpNode("-", Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 60: /* unary: NOT primary  */
   if (yyn == 60)
-    /* "src/parser.y":297  */
+    /* "parser.y":298  */
       { yyval = new UnaryOpNode("not", Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 61: /* primary: literal  */
   if (yyn == 61)
-    /* "src/parser.y":301  */
+    /* "parser.y":302  */
                      { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 62: /* primary: func_literal  */
   if (yyn == 62)
-    /* "src/parser.y":302  */
+    /* "parser.y":303  */
                      { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 63: /* primary: array_literal  */
   if (yyn == 63)
-    /* "src/parser.y":303  */
+    /* "parser.y":304  */
                      { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 64: /* primary: tuple_literal  */
   if (yyn == 64)
-    /* "src/parser.y":304  */
+    /* "parser.y":305  */
                      { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 65: /* primary: LPAREN expression RPAREN  */
   if (yyn == 65)
-    /* "src/parser.y":306  */
+    /* "parser.y":307  */
       { yyval = ((Object)(yystack.valueAt (1))); };
   break;
 
 
   case 66: /* literal: INT_LIT  */
   if (yyn == 66)
-    /* "src/parser.y":310  */
+    /* "parser.y":311  */
                   { yyval = new IntLiteralNode(Parser.<Integer>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 67: /* literal: REAL_LIT  */
   if (yyn == 67)
-    /* "src/parser.y":311  */
+    /* "parser.y":312  */
                   { yyval = new RealLiteralNode(Parser.<Double>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 68: /* literal: STRING_LIT  */
   if (yyn == 68)
-    /* "src/parser.y":312  */
+    /* "parser.y":313  */
                   { yyval = new StringLiteralNode(Parser.<String>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 69: /* literal: TRUE  */
   if (yyn == 69)
-    /* "src/parser.y":313  */
+    /* "parser.y":314  */
                   { yyval = new BoolLiteralNode(true); };
   break;
 
 
   case 70: /* literal: FALSE  */
   if (yyn == 70)
-    /* "src/parser.y":314  */
+    /* "parser.y":315  */
                   { yyval = new BoolLiteralNode(false); };
   break;
 
 
   case 71: /* literal: NONE  */
   if (yyn == 71)
-    /* "src/parser.y":315  */
+    /* "parser.y":316  */
                   { yyval = new NoneLiteralNode(); };
   break;
 
 
   case 72: /* array_literal: LBRACK RBRACK  */
   if (yyn == 72)
-    /* "src/parser.y":320  */
+    /* "parser.y":321  */
       { yyval = new ArrayLiteralNode(new ArrayList<ExpressionNode>()); };
   break;
 
 
   case 73: /* array_literal: LBRACK expr_list RBRACK  */
   if (yyn == 73)
-    /* "src/parser.y":322  */
+    /* "parser.y":323  */
       { yyval = new ArrayLiteralNode(Parser.<List<ExpressionNode>>cast(((Object)(yystack.valueAt (1))))); };
   break;
 
 
   case 74: /* tuple_literal: LBRACE RBRACE  */
   if (yyn == 74)
-    /* "src/parser.y":327  */
+    /* "parser.y":328  */
       { yyval = new TupleLiteralNode(new ArrayList<TupleElementNode>()); };
   break;
 
 
   case 75: /* tuple_literal: LBRACE tuple_elements RBRACE  */
   if (yyn == 75)
-    /* "src/parser.y":329  */
+    /* "parser.y":330  */
       { yyval = new TupleLiteralNode(Parser.<List<TupleElementNode>>cast(((Object)(yystack.valueAt (1))))); };
   break;
 
 
   case 76: /* tuple_elements: tuple_element  */
   if (yyn == 76)
-    /* "src/parser.y":334  */
+    /* "parser.y":335  */
       { List<TupleElementNode> l = new ArrayList<>(); l.add(Parser.<TupleElementNode>cast(((Object)(yystack.valueAt (0))))); yyval = l; };
   break;
 
 
   case 77: /* tuple_elements: tuple_elements COMMA tuple_element  */
   if (yyn == 77)
-    /* "src/parser.y":336  */
+    /* "parser.y":337  */
       { Parser.<List<TupleElementNode>>cast(((Object)(yystack.valueAt (2)))).add(Parser.<TupleElementNode>cast(((Object)(yystack.valueAt (0))))); yyval = ((Object)(yystack.valueAt (2))); };
   break;
 
 
   case 78: /* tuple_element: expression  */
   if (yyn == 78)
-    /* "src/parser.y":341  */
+    /* "parser.y":342  */
       { yyval = new TupleElementNode(null, Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 79: /* tuple_element: IDENT ASSIGN expression  */
   if (yyn == 79)
-    /* "src/parser.y":343  */
+    /* "parser.y":344  */
       { yyval = new TupleElementNode(Parser.<String>cast(((Object)(yystack.valueAt (2)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 80: /* reference: IDENT  */
   if (yyn == 80)
-    /* "src/parser.y":348  */
+    /* "parser.y":349  */
       { yyval = new VariableRefNode(Parser.<String>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 81: /* reference: reference LBRACK expression RBRACK  */
   if (yyn == 81)
-    /* "src/parser.y":350  */
+    /* "parser.y":351  */
       { yyval = new ArrayAccessNode(Parser.<ReferenceNode>cast(((Object)(yystack.valueAt (3)))), Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (1))))); };
   break;
 
 
   case 82: /* reference: reference DOT IDENT  */
   if (yyn == 82)
-    /* "src/parser.y":352  */
+    /* "parser.y":353  */
       { yyval = new DotNameAccessNode(Parser.<ReferenceNode>cast(((Object)(yystack.valueAt (2)))), Parser.<String>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 83: /* reference: reference DOT INT_LIT  */
   if (yyn == 83)
-    /* "src/parser.y":354  */
+    /* "parser.y":355  */
       { yyval = new DotIndexAccessNode(Parser.<ReferenceNode>cast(((Object)(yystack.valueAt (2)))), Parser.<Integer>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 84: /* reference: reference LPAREN opt_expr_list RPAREN  */
   if (yyn == 84)
-    /* "src/parser.y":356  */
+    /* "parser.y":357  */
       { yyval = new FunctionCallNode(Parser.<ReferenceNode>cast(((Object)(yystack.valueAt (3)))), Parser.<List<ExpressionNode>>cast(((Object)(yystack.valueAt (1))))); };
   break;
 
 
   case 85: /* opt_expr_list: %empty  */
   if (yyn == 85)
-    /* "src/parser.y":361  */
+    /* "parser.y":362  */
       { yyval = new ArrayList<ExpressionNode>(); };
   break;
 
 
   case 86: /* opt_expr_list: expr_list  */
   if (yyn == 86)
-    /* "src/parser.y":363  */
+    /* "parser.y":364  */
       { yyval = ((Object)(yystack.valueAt (0))); };
   break;
 
 
   case 87: /* func_literal: FUNC opt_param_list func_body  */
   if (yyn == 87)
-    /* "src/parser.y":368  */
+    /* "parser.y":369  */
       { yyval = new FuncLiteralNode(Parser.<List<String>>cast(((Object)(yystack.valueAt (1)))), Parser.<FuncBodyNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 88: /* opt_param_list: %empty  */
   if (yyn == 88)
-    /* "src/parser.y":373  */
+    /* "parser.y":374  */
       { yyval = new ArrayList<String>(); };
   break;
 
 
   case 89: /* opt_param_list: LPAREN RPAREN  */
   if (yyn == 89)
-    /* "src/parser.y":375  */
+    /* "parser.y":376  */
       { yyval = new ArrayList<String>(); };
   break;
 
 
   case 90: /* opt_param_list: LPAREN param_list RPAREN  */
   if (yyn == 90)
-    /* "src/parser.y":377  */
+    /* "parser.y":378  */
       { yyval = ((Object)(yystack.valueAt (1))); };
   break;
 
 
   case 91: /* param_list: IDENT  */
   if (yyn == 91)
-    /* "src/parser.y":382  */
+    /* "parser.y":383  */
       { List<String> l = new ArrayList<>(); l.add(Parser.<String>cast(((Object)(yystack.valueAt (0))))); yyval = l; };
   break;
 
 
   case 92: /* param_list: param_list COMMA IDENT  */
   if (yyn == 92)
-    /* "src/parser.y":384  */
+    /* "parser.y":385  */
       { Parser.<List<String>>cast(((Object)(yystack.valueAt (2)))).add(Parser.<String>cast(((Object)(yystack.valueAt (0))))); yyval = ((Object)(yystack.valueAt (2))); };
   break;
 
 
   case 93: /* func_body: ARROW expression  */
   if (yyn == 93)
-    /* "src/parser.y":389  */
+    /* "parser.y":390  */
       { yyval = new FuncBodyExprNode(Parser.<ExpressionNode>cast(((Object)(yystack.valueAt (0))))); };
   break;
 
 
   case 94: /* func_body: IS body END  */
   if (yyn == 94)
-    /* "src/parser.y":391  */
+    /* "parser.y":392  */
       { yyval = new FuncBodyBlockNode(Parser.<BlockNode>cast(((Object)(yystack.valueAt (1))))); };
   break;
 
 
   case 95: /* type_indicator: TYPE_INT  */
   if (yyn == 95)
-    /* "src/parser.y":395  */
+    /* "parser.y":396  */
                    { yyval = TypeIndicator.INT; };
   break;
 
 
   case 96: /* type_indicator: TYPE_REAL  */
   if (yyn == 96)
-    /* "src/parser.y":396  */
+    /* "parser.y":397  */
                    { yyval = TypeIndicator.REAL; };
   break;
 
 
   case 97: /* type_indicator: TYPE_BOOL  */
   if (yyn == 97)
-    /* "src/parser.y":397  */
+    /* "parser.y":398  */
                    { yyval = TypeIndicator.BOOL; };
   break;
 
 
   case 98: /* type_indicator: TYPE_STRING  */
   if (yyn == 98)
-    /* "src/parser.y":398  */
+    /* "parser.y":399  */
                    { yyval = TypeIndicator.STRING; };
   break;
 
 
   case 99: /* type_indicator: TYPE_ARRAY  */
   if (yyn == 99)
-    /* "src/parser.y":399  */
+    /* "parser.y":400  */
                    { yyval = TypeIndicator.ARRAY; };
   break;
 
 
   case 100: /* type_indicator: TYPE_TUPLE  */
   if (yyn == 100)
-    /* "src/parser.y":400  */
+    /* "parser.y":401  */
                    { yyval = TypeIndicator.TUPLE; };
   break;
 
 
-  case 101: /* type_indicator: TYPE_FUNC  */
+  case 101: /* type_indicator: LBRACK RBRACK  */
   if (yyn == 101)
-    /* "src/parser.y":401  */
+    /* "parser.y":402  */
+                    { yyval = TypeIndicator.ARRAY; };
+  break;
+
+
+  case 102: /* type_indicator: LBRACE RBRACE  */
+  if (yyn == 102)
+    /* "parser.y":403  */
+                    { yyval = TypeIndicator.TUPLE; };
+  break;
+
+
+  case 103: /* type_indicator: TYPE_FUNC  */
+  if (yyn == 103)
+    /* "parser.y":404  */
                    { yyval = TypeIndicator.FUNC; };
   break;
 
 
 
-/* "src/Parser.java":1378  */
+/* "parser.java":1392  */
 
         default: break;
       }
@@ -1737,23 +1751,24 @@ class Parser
   {
     return new short[]
     {
-     -61,    32,   220,   -61,   -27,   112,   -61,   112,   138,   -61,
-     112,   112,   -61,    -6,   -61,   -61,   -61,   -61,   -61,   -61,
-      37,   -61,   -61,   -61,    50,    20,    27,   -61,    17,   188,
-     -61,   -61,   -61,   -61,   -61,   -61,   188,   188,   112,    86,
-      49,     1,   108,   -13,    29,   -61,   -61,   -61,   -61,   -61,
-      -8,   -61,   220,    91,    56,   101,    10,    69,    87,    69,
-     -61,   -61,   112,     5,   112,   112,   112,   -27,    -1,     0,
-     -61,   -61,   -61,    -4,   -61,   -23,   116,   -61,    69,   -32,
-     -61,   -61,   112,   112,   112,   -61,   112,   112,   112,   112,
-     112,   112,   112,   112,   112,   112,    99,   -61,   -61,   112,
-     112,   112,   130,    69,   -61,   -61,    87,   105,    -7,    69,
-     -61,   -61,   -61,     3,   -61,   112,   -61,   -61,   -61,   112,
-     164,   -61,    84,   -61,   -61,   -61,   -61,   -13,   -13,   -13,
-     -13,   -13,   -13,    29,    29,   -61,   -61,   -61,   -61,   -61,
-     -61,   -61,   -61,   -61,   -61,   154,    45,    69,    69,   -61,
-     -61,   -61,   133,   -61,   158,    69,    69,   -61,   -61,   -61,
-     -61,   112,   -61,   -61,   173,    69,   -61
+     -61,    17,   217,   -61,   -27,   104,   -61,   104,   141,   -61,
+     104,   104,   -61,   -18,   -61,   -61,   -61,   -61,   -61,   -61,
+      27,   -61,   -61,   -61,    58,     7,     3,   -61,     8,   191,
+     -61,   -61,   -61,   -61,   -61,   -61,   191,   191,   104,    97,
+      51,     1,   137,    34,    61,   -61,   -61,   -61,   -61,   -61,
+      -8,   -61,   217,    73,    71,    80,     5,   124,    63,   124,
+     -61,   -61,   104,    44,   104,   104,   104,   -27,    -1,     0,
+     -61,   -61,   -61,    -4,   -61,   -23,    84,   -61,   124,   -12,
+     -61,   -61,   104,   104,   104,   -61,   104,   104,   104,   104,
+     104,   104,   104,   104,   104,   104,    38,   -61,   -61,   104,
+     104,   104,    95,   124,   -61,   -61,    63,    82,    -7,   124,
+     -61,   -61,   -61,    64,   -61,   104,   -61,   -61,   -61,   104,
+     166,   -61,   114,   -61,   127,   127,   -61,    34,    34,    34,
+      34,    34,    34,    61,    61,   -61,   -61,   -61,   -61,   -61,
+     -61,   -61,   -61,   -61,   102,    93,   -61,   150,    10,   124,
+     124,   -61,   -61,   -61,   134,   -61,   158,   124,   124,   -61,
+     -61,   -61,   -61,   -61,   -61,   104,   -61,   -61,   159,   124,
+     -61
     };
   }
 
@@ -1779,9 +1794,10 @@ class Parser
       17,    91,    89,     0,     3,     0,    87,    65,    73,     0,
        0,    75,     0,    40,    39,    41,    23,    43,    44,    45,
       46,    47,    48,    50,    51,    53,    54,    95,    96,    97,
-      98,    99,   100,   101,    57,     0,    29,    28,    36,    25,
-      84,    81,     0,    90,     0,    93,    79,    77,     3,    21,
-      24,     0,    92,    94,     0,    30,    22
+      98,    99,   100,   103,     0,     0,    57,     0,    29,    28,
+      36,    25,    84,    81,     0,    90,     0,    93,    79,    77,
+       3,    21,   101,   102,    24,     0,    92,    94,     0,    30,
+      22
     };
   }
 
@@ -1791,9 +1807,9 @@ class Parser
   {
     return new short[]
     {
-     -61,   -61,   182,   -61,   -61,   -61,   121,   -61,   -61,   -61,
+     -61,   -61,   168,   -61,   -61,   -61,   118,   -61,   -61,   -61,
      -61,   -61,   -61,   -61,   -61,   -61,   -30,   -60,    -5,   -61,
-      89,    19,    36,    13,   -61,   -61,   -61,   -61,    63,     4,
+     117,    54,    59,    13,   -61,   -61,   -61,   -61,    49,     4,
      -61,   -61,   -61,   -61,   -61,   -61
     };
   }
@@ -1807,7 +1823,7 @@ class Parser
        0,     1,    52,    13,    14,    26,    27,    15,    16,    17,
       18,    19,    20,    21,    22,    23,    58,    53,    59,    42,
       43,    44,    45,    46,    47,    48,    49,    79,    80,    50,
-     107,    51,    69,   113,   116,   144
+     107,    51,    69,   113,   116,   146
     };
   }
 
@@ -1820,31 +1836,30 @@ class Parser
     return new short[]
     {
       41,   102,    54,    56,    25,    57,    24,    81,    96,    75,
-      82,    83,    84,    82,    83,    84,   114,   120,    82,    83,
-      84,   122,    92,    93,   121,   126,   101,    82,    83,    84,
-     111,   118,     3,    73,   106,    78,   104,   105,   145,    63,
-     115,    85,    70,    64,    60,    65,    61,   151,   117,    71,
-      72,   112,   152,    28,   154,   153,    24,   103,   100,    66,
-     108,   109,    82,    83,    84,    98,    94,    95,    68,    29,
-      30,    31,    32,    82,    83,    84,    67,   123,   124,   125,
-      76,    33,    34,    35,    36,    37,    82,    83,    84,    62,
-      28,   158,   159,   161,   146,   147,   148,    63,   164,    97,
-      38,    64,    39,    65,    40,    77,    29,    30,    31,    32,
-     155,   133,   134,    99,   156,    78,    28,    12,    33,    34,
-      35,    36,    37,   137,   138,   139,   140,   141,   142,   143,
-     135,   136,    29,    30,    31,    32,   101,    38,   149,    39,
-      74,    40,    28,    12,    33,    34,    35,    36,    37,    86,
-      87,    88,    89,    90,    91,   119,   165,   150,    29,    30,
-      31,    32,   160,    38,   162,    39,   163,    40,    28,    55,
-      33,    34,    35,    36,    37,   127,   128,   129,   130,   131,
-     132,   166,     2,   157,    29,    30,    31,    32,   110,    38,
-       0,    39,    28,    40,     0,    76,    33,    34,    35,    36,
-      37,     0,     0,     0,     0,     0,     0,     0,     0,    30,
-      31,    32,     0,     0,     0,    38,     0,    39,     0,    40,
-      33,    34,    35,     4,     0,     5,     0,     0,     0,     6,
-       7,     8,     0,     9,    10,    11,     0,     0,     0,    38,
-       0,    39,     0,    40,     0,     0,     0,     0,     0,     0,
-       0,    12
+      82,    83,    84,    82,    83,    84,   114,     3,    82,    83,
+      84,   122,    82,    83,    84,   126,   101,    82,    83,    84,
+     111,   118,    60,    73,   106,    78,    61,   120,   147,    63,
+     115,    85,    70,    64,   121,    65,    66,   153,   117,    71,
+      72,   112,    67,   100,   156,    28,    24,   103,   165,    68,
+     108,   109,   137,   138,   139,   140,   141,   142,   143,    92,
+      93,    29,    30,    31,    32,   104,   105,   123,   124,   125,
+      98,    97,    76,    33,    34,    35,    36,    37,    82,    83,
+      84,   144,    99,   145,   148,   149,   150,    62,    94,    95,
+     168,    28,    38,   151,    39,    63,    40,    77,    28,    64,
+     157,    65,   101,   154,   158,    78,   155,    29,    30,    31,
+      32,   160,   161,   119,    29,    30,    31,    32,    12,    33,
+      34,    35,    36,    37,   152,    12,    33,    34,    35,    36,
+      37,    82,    83,    84,    82,    28,   133,   134,    38,   163,
+      39,    74,    40,   135,   136,    38,   162,    39,   164,    40,
+     169,    29,    30,    31,    32,   166,   167,   170,     2,   159,
+      28,     0,    55,    33,    34,    35,    36,    37,    86,    87,
+      88,    89,    90,    91,     0,   110,    29,    30,    31,    32,
+       0,     0,    38,     0,    39,    28,    40,    76,    33,    34,
+      35,    36,    37,   127,   128,   129,   130,   131,   132,     0,
+       0,     0,    30,    31,    32,     0,     0,    38,     0,    39,
+       4,    40,     5,    33,    34,    35,     6,     7,     8,     0,
+       9,    10,    11,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,    38,     0,    39,     0,    40,     0,    12
     };
   }
 
@@ -1854,31 +1869,30 @@ private static final short[] yycheck_ = yycheck_init();
     return new short[]
     {
        5,    61,     7,     8,    31,    10,     2,     6,    16,    39,
-      17,    18,    19,    17,    18,    19,    16,    49,    17,    18,
-      19,    81,    35,    36,    56,    85,    49,    17,    18,    19,
-      31,    54,     0,    38,    64,    40,    31,    32,    98,    47,
-      40,    40,    29,    51,    50,    53,     9,    54,    52,    36,
-      37,    52,    49,     4,   114,    52,    52,    62,    48,    39,
-      65,    66,    17,    18,    19,     9,    37,    38,    51,    20,
-      21,    22,    23,    17,    18,    19,    49,    82,    83,    84,
-      31,    32,    33,    34,    35,    36,    17,    18,    19,    39,
-       4,     7,     8,    48,    99,   100,   101,    47,   158,     8,
-      51,    51,    53,    53,    55,    56,    20,    21,    22,    23,
-     115,    92,    93,    12,   119,   120,     4,    31,    32,    33,
-      34,    35,    36,    24,    25,    26,    27,    28,    29,    30,
-      94,    95,    20,    21,    22,    23,    49,    51,     8,    53,
-      54,    55,     4,    31,    32,    33,    34,    35,    36,    41,
-      42,    43,    44,    45,    46,    39,   161,    52,    20,    21,
-      22,    23,     8,    51,    31,    53,     8,    55,     4,    31,
-      32,    33,    34,    35,    36,    86,    87,    88,    89,    90,
-      91,     8,     0,   120,    20,    21,    22,    23,    67,    51,
-      -1,    53,     4,    55,    -1,    31,    32,    33,    34,    35,
-      36,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    21,
-      22,    23,    -1,    -1,    -1,    51,    -1,    53,    -1,    55,
-      32,    33,    34,     3,    -1,     5,    -1,    -1,    -1,     9,
-      10,    11,    -1,    13,    14,    15,    -1,    -1,    -1,    51,
-      -1,    53,    -1,    55,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    31
+      17,    18,    19,    17,    18,    19,    16,     0,    17,    18,
+      19,    81,    17,    18,    19,    85,    49,    17,    18,    19,
+      31,    54,    50,    38,    64,    40,     9,    49,    98,    47,
+      40,    40,    29,    51,    56,    53,    39,    54,    52,    36,
+      37,    52,    49,    48,   114,     4,    52,    62,    48,    51,
+      65,    66,    24,    25,    26,    27,    28,    29,    30,    35,
+      36,    20,    21,    22,    23,    31,    32,    82,    83,    84,
+       9,     8,    31,    32,    33,    34,    35,    36,    17,    18,
+      19,    53,    12,    55,    99,   100,   101,    39,    37,    38,
+     160,     4,    51,     8,    53,    47,    55,    56,     4,    51,
+     115,    53,    49,    49,   119,   120,    52,    20,    21,    22,
+      23,     7,     8,    39,    20,    21,    22,    23,    31,    32,
+      33,    34,    35,    36,    52,    31,    32,    33,    34,    35,
+      36,    17,    18,    19,    17,     4,    92,    93,    51,    56,
+      53,    54,    55,    94,    95,    51,    54,    53,     8,    55,
+     165,    20,    21,    22,    23,    31,     8,     8,     0,   120,
+       4,    -1,    31,    32,    33,    34,    35,    36,    41,    42,
+      43,    44,    45,    46,    -1,    67,    20,    21,    22,    23,
+      -1,    -1,    51,    -1,    53,     4,    55,    31,    32,    33,
+      34,    35,    36,    86,    87,    88,    89,    90,    91,    -1,
+      -1,    -1,    21,    22,    23,    -1,    -1,    51,    -1,    53,
+       3,    55,     5,    32,    33,    34,     9,    10,    11,    -1,
+      13,    14,    15,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    51,    -1,    53,    -1,    55,    -1,    31
     };
   }
 
@@ -1903,9 +1917,10 @@ private static final short[] yycheck_ = yycheck_init();
       65,    31,    52,    92,    16,    40,    93,    52,    54,    39,
       49,    56,    76,    77,    77,    77,    76,    79,    79,    79,
       79,    79,    79,    80,    80,    81,    81,    24,    25,    26,
-      27,    28,    29,    30,    94,    76,    77,    77,    77,     8,
-      52,    54,    49,    52,    76,    77,    77,    87,     7,     8,
-       8,    48,    31,     8,    76,    77,     8
+      27,    28,    29,    30,    53,    55,    94,    76,    77,    77,
+      77,     8,    52,    54,    49,    52,    76,    77,    77,    87,
+       7,     8,    54,    56,     8,    48,    31,     8,    76,    77,
+       8
     };
   }
 
@@ -1925,7 +1940,7 @@ private static final short[] yycheck_ = yycheck_init();
       83,    83,    84,    84,    85,    85,    86,    86,    87,    87,
       88,    88,    88,    88,    88,    89,    89,    90,    91,    91,
       91,    92,    92,    93,    93,    94,    94,    94,    94,    94,
-      94,    94
+      94,    94,    94,    94
     };
   }
 
@@ -1945,7 +1960,7 @@ private static final short[] yycheck_ = yycheck_init();
        1,     1,     2,     3,     2,     3,     1,     3,     1,     3,
        1,     4,     3,     3,     4,     0,     1,     3,     0,     2,
        3,     1,     3,     2,     3,     1,     1,     1,     1,     1,
-       1,     1
+       1,     2,     2,     1
     };
   }
 
@@ -2000,19 +2015,19 @@ private static final short[] yycheck_ = yycheck_init();
   }
 
 
-  private static final int YYLAST_ = 251;
+  private static final int YYLAST_ = 248;
   private static final int YYEMPTY_ = -2;
   private static final int YYFINAL_ = 3;
   private static final int YYNTOKENS_ = 59;
 
 /* Unqualified %code blocks.  */
-/* "src/parser.y":110  */
+/* "parser.y":110  */
 
     /* Хелпер-каст: обходит автоматический ((Object)(...)) от Bison */
     @SuppressWarnings("unchecked")
     private static <T> T cast(Object o) { return (T) o; }
 
-/* "src/Parser.java":2016  */
+/* "parser.java":2031  */
 
 }
-/* "src/parser.y":404  */
+/* "parser.y":407  */

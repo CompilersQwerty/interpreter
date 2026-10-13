@@ -4,7 +4,7 @@ import tree.Interface.ReferenceNode;
 import tree.Interface.Visitor;
 
 /**
- * Доступ к именованному полю кортежа.
+ * Доступ к именованному полю кортежа
  * Пример: person.name, config.timeout
  */
 public class DotNameAccessNode implements ReferenceNode {

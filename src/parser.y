@@ -14,7 +14,7 @@
 %define api.parser.class {Parser}
 %define api.value.type {Object}
 
-/* ===== Токены (числа должны совпадать с TokenType.java) ===== */
+/* Токены  */
 %token VAR 1
 %token FUNC 2
 %token IF 3
@@ -70,7 +70,7 @@
 %token LBRACE 74
 %token RBRACE 75
 
-/* ===== Типы нетерминалов ===== */
+/* Типы нетерминалов */
 %type <Object> program
 %type <Object> statements
 %type <Object> statement
@@ -113,8 +113,9 @@
     private static <T> T cast(Object o) { return (T) o; }
 }
 
-/* ===== Приоритеты операторов ===== */
-%left OR AND XOR
+/* Приоритеты операторов */
+%left OR XOR
+%left AND
 %nonassoc EQ NEQ LT LE GT GE
 %left PLUS MINUS
 %left STAR SLASH
@@ -124,7 +125,7 @@
 
 %%
 
-/* ================= Программа ================= */
+/* Программа */
 program
     : statements
       {
@@ -398,6 +399,8 @@ type_indicator
     | TYPE_STRING  { $$ = TypeIndicator.STRING; }
     | TYPE_ARRAY   { $$ = TypeIndicator.ARRAY; }
     | TYPE_TUPLE   { $$ = TypeIndicator.TUPLE; }
+    | LBRACK RBRACK { $$ = TypeIndicator.ARRAY; }
+    | LBRACE RBRACE { $$ = TypeIndicator.TUPLE; }
     | TYPE_FUNC    { $$ = TypeIndicator.FUNC; }
     ;
 

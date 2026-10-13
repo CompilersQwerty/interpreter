@@ -6,7 +6,7 @@ import tree.Interface.StatementNode;
 import tree.Interface.Visitor;
 
 /**
- * Оператор присваивания.
+ * Оператор присваивания
  * Пример: x := 10, arr[1] := "hello"
  */
 public class AssignmentNode implements StatementNode {

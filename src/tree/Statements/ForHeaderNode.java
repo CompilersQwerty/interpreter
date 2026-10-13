@@ -6,7 +6,7 @@ import tree.Interface.StatementNode;
 import tree.Interface.Visitor;
 
 /**
- * Заголовок цикла for.
+ * Заголовок цикла for
  * Варианты:
  * - for loop (бесконечный)
  * - for Expression loop (итерация по коллекции/диапазону без переменной)

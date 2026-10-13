@@ -6,6 +6,9 @@ import tree.Literals.*;
 import tree.References.*;
 import tree.Statements.*;
 
+/**
+ * Класс для вывода дерева программы
+ */
 public class PrintVisitor implements Visitor {
     private int indentLevel = 0;
     private static final String INDENT = "  "; // Два пробела на уровень
@@ -21,7 +24,6 @@ public class PrintVisitor implements Visitor {
         System.out.println(label);
     }
 
-    // === PROGRAM ===
     @Override
     public void visit(ProgramNode node) {
         printNode("[Program] Операторов: " + node.getStatements().size());
@@ -32,7 +34,6 @@ public class PrintVisitor implements Visitor {
         indentLevel--;
     }
 
-    // === STATEMENTS ===
     @Override
     public void visit(DeclarationNode node) {
         printNode("[Declaration] Переменных: " + node.getVariables().size());
@@ -83,7 +84,6 @@ public class PrintVisitor implements Visitor {
         indentLevel--;
     }
 
-    // === REFERENCES ===
     @Override
     public void visit(VariableRefNode node) {
         printNode("[VariableRef] '" + node.getName() + "'");
@@ -149,7 +149,6 @@ public class PrintVisitor implements Visitor {
         indentLevel--;
     }
 
-    // === EXPRESSIONS ===
     @Override
     public void visit(BinaryOpNode node) {
         printNode("[BinaryOp] Оператор: '" + node.getOperator() + "'");
@@ -190,8 +189,6 @@ public class PrintVisitor implements Visitor {
         indentLevel--;
         indentLevel--;
     }
-
-    // === LITERALS ===
     @Override
     public void visit(IntLiteralNode node) {
         printNode("[IntLiteral] " + node.getValue());

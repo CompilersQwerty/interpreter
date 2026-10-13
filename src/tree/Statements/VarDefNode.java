@@ -5,7 +5,7 @@ import tree.Interface.Node;
 import tree.Interface.Visitor;
 
 /**
- * Определение переменной.
+ * Определение переменной
  * Примеры: x, x := 5
  */
 public class VarDefNode implements Node {

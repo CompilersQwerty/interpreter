@@ -8,8 +8,8 @@ import java.util.List;
 import java.util.ArrayList;
 
 /**
- * Корневой узел программы.
- * Содержит последовательность операторов верхнего уровня.
+ * Основная (корневая) нода программы
+ * Содержит последовательность statement
  */
 public class ProgramNode implements Node {
     private final List<StatementNode> statements;

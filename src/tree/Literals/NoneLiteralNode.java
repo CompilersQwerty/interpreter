@@ -4,7 +4,7 @@ import tree.Interface.ExpressionNode;
 import tree.Interface.Visitor;
 
 /**
- * Специальное значение none (аналог null).
+ * Литерал для None
  */
 public class NoneLiteralNode implements ExpressionNode {
 

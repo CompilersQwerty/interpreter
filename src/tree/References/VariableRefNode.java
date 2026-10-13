@@ -4,7 +4,7 @@ import tree.Interface.ReferenceNode;
 import tree.Interface.Visitor;
 
 /**
- * Ссылка на переменную по имени.
+ * Ссылка на переменную по имени - по сути просто переменная
  * Пример: x, myVar
  */
 public class VariableRefNode implements ReferenceNode {

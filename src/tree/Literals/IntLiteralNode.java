@@ -4,8 +4,8 @@ import tree.Interface.ExpressionNode;
 import tree.Interface.Visitor;
 
 /**
- * Литерал целого числа.
- * Примеры: 5, 42, 100
+ * Литерал целого числа
+ * Примеры: 1, 86, 1024
  */
 public class IntLiteralNode implements ExpressionNode {
     private final int value;

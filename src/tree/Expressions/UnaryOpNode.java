@@ -4,7 +4,7 @@ import tree.Interface.ExpressionNode;
 import tree.Interface.Visitor;
 
 /**
- * Узел унарной операции.
+ * Нода для унарных операций
  * Примеры: -x, not flag
  */
 public class UnaryOpNode implements ExpressionNode {

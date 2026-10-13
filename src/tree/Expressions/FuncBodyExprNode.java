@@ -5,7 +5,7 @@ import tree.Interface.FuncBodyNode;
 import tree.Interface.Visitor;
 
 /**
- * Тело функции в формате: => Expression
+ * Нода для тела функции в формате: => Expression
  */
 public class FuncBodyExprNode implements FuncBodyNode {
     private final ExpressionNode expression;

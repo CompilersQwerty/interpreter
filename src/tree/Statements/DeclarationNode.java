@@ -6,7 +6,7 @@ import tree.Interface.Visitor;
 import java.util.List;
 
 /**
- * Оператор объявления переменных.
+ * Оператор объявления переменных
  * Пример: var x := 5, y, z := 10
  */
 public class DeclarationNode implements StatementNode {

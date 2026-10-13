@@ -7,7 +7,7 @@ import tree.Interface.Visitor;
 import java.util.List;
 
 /**
- * Вызов функции.
+ * Вызов функции
  * Пример: f(), math.max(a, b)
  */
 public class FunctionCallNode implements ReferenceNode {

@@ -45,7 +45,7 @@ public interface Visitor {
     void visit(ForLoopNode node);
     void visit(ForHeaderNode node);
 
-    // Управление потоком
+    // Завершение
     void visit(ExitNode node);
     void visit(ReturnNode node);
     // Составные литералы

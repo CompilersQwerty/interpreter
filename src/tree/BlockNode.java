@@ -7,7 +7,7 @@ import tree.Interface.Visitor;
 import java.util.List;
 
 /**
- * Блок кода (тело if, loop, func и т.д.).
+ * Блок кода (тело if, loop, func)
  * Содержит последовательность операторов.
  */
 public class BlockNode implements Node {
