@@ -5,18 +5,17 @@ import tree.Interface.Node;
 import tree.Interface.Visitor;
 
 /**
- * Элемент кортежа.
+ * Элемент кортежа
  * Примеры: a := 5 (именованный), 12.34 (безымянный)
  */
 public class TupleElementNode implements Node {
-    private final String name; // Может быть null для безымянного элемента
+    private final String name; //null для безымянного элемента
     private final ExpressionNode value;
 
     public TupleElementNode(String name, ExpressionNode value) {
         this.name = name;
         this.value = value;
     }
-
     public String getName() {
         return name;
     }

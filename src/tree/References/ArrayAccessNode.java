@@ -5,7 +5,7 @@ import tree.Interface.ReferenceNode;
 import tree.Interface.Visitor;
 
 /**
- * Доступ к элементу массива.
+ * Доступ к элементу массива
  * Пример: arr[1], matrix[i + 1]
  */
 public class ArrayAccessNode implements ReferenceNode {

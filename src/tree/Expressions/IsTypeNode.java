@@ -6,7 +6,7 @@ import tree.Interface.Visitor;
 import tree.TypeIndicator;
 
 /**
- * Узел проверки типа.
+ * Нода для проверки типа
  * Пример: x is int, arr is []
  */
 public class IsTypeNode implements ExpressionNode {

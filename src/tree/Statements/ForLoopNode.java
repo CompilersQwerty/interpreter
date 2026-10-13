@@ -3,7 +3,6 @@ package tree.Statements;
 import tree.BlockNode;
 import tree.Interface.StatementNode;
 import tree.Interface.Visitor;
-import tree.Statements.ForHeaderNode;
 
 /**
  * Цикл for: [ForHeader] loop ... end

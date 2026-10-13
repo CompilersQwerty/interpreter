@@ -4,8 +4,8 @@ import tree.Interface.ReferenceNode;
 import tree.Interface.Visitor;
 
 /**
- * Доступ к полю кортежа по индексу.
- * Пример: t.1, point.2
+ * Доступ к полю кортежа по индексу
+ * Пример: t.1, someTuple.2
  */
 public class DotIndexAccessNode implements ReferenceNode {
     private final ReferenceNode tupleRef;

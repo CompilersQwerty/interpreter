@@ -4,7 +4,7 @@ import tree.Interface.ExpressionNode;
 import tree.Interface.Visitor;
 
 /**
- * Литерал булевого значения.
+ * Литерал булевого значения
  * Примеры: true, false
  */
 public class BoolLiteralNode implements ExpressionNode {

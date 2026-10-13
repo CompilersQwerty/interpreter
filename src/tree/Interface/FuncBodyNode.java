@@ -1,8 +1,7 @@
 package tree.Interface;
 
 /**
- * Базовый интерфейс для тела функции.
- * Может быть блоком кода (is ... end) или выражением (=> expr).
+ * Базовый интерфейс для тела функции
  */
 public interface FuncBodyNode extends Node {
 }

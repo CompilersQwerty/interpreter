@@ -7,11 +7,11 @@ import tree.Interface.Visitor;
 import java.util.List;
 
 /**
- * Литерал функции.
+ * Литерал функции
  * Примеры: func(x, y) is ... end, func => x + y
  */
 public class FuncLiteralNode implements ExpressionNode {
-    private final List<String> parameters; // Имена параметров (может быть пустым)
+    private final List<String> parameters;
     private final FuncBodyNode body;
 
     public FuncLiteralNode(List<String> parameters, FuncBodyNode body) {

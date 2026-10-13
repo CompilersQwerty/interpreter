@@ -7,7 +7,7 @@ import tree.Interface.Visitor;
 import java.util.List;
 
 /**
- * Литерал кортежа.
+ * Литерал кортежа
  * Примеры: {a:=1, b:=2, 12.34}, {}
  */
 public class TupleLiteralNode implements ExpressionNode {

@@ -4,8 +4,8 @@ import tree.Interface.ExpressionNode;
 import tree.Interface.Visitor;
 
 /**
- * Литерал строки.
- * Примеры: "hello", 'world', "asf"
+ * Литерал строки
+ * Примеры: "Privet", "086-smth"
  */
 public class StringLiteralNode implements ExpressionNode {
     private final String value;

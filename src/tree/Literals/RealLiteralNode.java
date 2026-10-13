@@ -4,8 +4,8 @@ import tree.Interface.ExpressionNode;
 import tree.Interface.Visitor;
 
 /**
- * Литерал вещественного числа.
- * Примеры: 5.6, 3.14, 0.001
+ * Литерал вещественного числа
+ * Примеры: 8.6, 3.14, 0.001
  */
 public class RealLiteralNode implements ExpressionNode {
     private final double value;

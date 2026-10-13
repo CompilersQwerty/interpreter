@@ -7,7 +7,7 @@ import tree.Interface.Visitor;
 import java.util.List;
 
 /**
- * Оператор вывода в консоль.
+ * Statement для вывода в консоль
  * Пример: print x, "text", 42
  */
 public class PrintNode implements StatementNode {
