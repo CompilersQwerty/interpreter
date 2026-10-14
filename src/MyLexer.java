@@ -29,11 +29,7 @@ public class MyLexer implements Parser.Lexer {
 
     @Override
     public void yyerror(String msg) {
-        System.err.println("\n!!! СИНТАКСИЧЕСКАЯ ОШИБКА: " + msg);
-        if (tokenIndex > 0 && tokenIndex <= tokens.size()) {
-            System.err.println("!!! На токене: " + tokens.get(tokenIndex - 1));
-        } else {
-            System.err.println("!!! В самом начале или конце файла");
-        }
+        System.err.println("\nCИНТАКСИЧЕСКАЯ ОШИБКА: " + msg);
+        System.err.println("На токене: " + tokens.get(tokenIndex - 1));
     }
 }

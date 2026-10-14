@@ -43,7 +43,7 @@ public class Main {
         // Получаем дерево
         if (success && myLexer.parseResult instanceof ProgramNode) {
             ProgramNode astRoot = (ProgramNode) myLexer.parseResult;
-            System.out.println("=== Распарсили успешно, дерево: ===");
+            System.out.println("Распарсили успешно, дерево:");
             PrintVisitor printer = new PrintVisitor();
             astRoot.accept(printer);
         } else {
