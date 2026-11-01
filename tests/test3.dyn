@@ -1,0 +1,4 @@
+print -5
+print not true
+print "abc" + "def"
+print 3 + 4.5

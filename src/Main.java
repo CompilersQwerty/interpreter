@@ -1,15 +1,17 @@
 import lexer.Lexer;
 import tree.ProgramNode;
 import tree.PrintVisitor;
+import semantic.Analyzer;
+import semantic.SemanticAnalysisException;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
 public class Main {
-    private static final String INPUT_FILE = "test.dyn";
+    private static final String INPUT_FILE = "tests/test6.dyn";
 
     public static void main(String[] args) {
-        // Читаем файл
         Path path = Paths.get(INPUT_FILE);
         String code;
         try {
@@ -24,12 +26,8 @@ public class Main {
         System.out.println(code);
         System.out.println("=== Начало парсинга ===");
 
-        // Создаём лексер
         Lexer lexer = new Lexer(code);
-        // Создаём адаптер-лексер для парсера
         MyLexer myLexer = new MyLexer(lexer);
-
-        // Создаём сгенерированный Bison парсер
         Parser parser = new Parser(myLexer);
 
         boolean success;
@@ -40,14 +38,28 @@ public class Main {
             return;
         }
 
-        // Получаем дерево
-        if (success && myLexer.parseResult instanceof ProgramNode) {
-            ProgramNode astRoot = (ProgramNode) myLexer.parseResult;
-            System.out.println("=== Распарсили успешно, дерево: ===");
-            PrintVisitor printer = new PrintVisitor();
-            astRoot.accept(printer);
-        } else {
+        if (!success || !(myLexer.parseResult instanceof ProgramNode)) {
             System.out.println("Ошибка парсинга");
+            return;
         }
+
+        ProgramNode astRoot = (ProgramNode) myLexer.parseResult;
+
+        System.out.println("\n=== Дерево ДО семантического анализа: ===");
+        astRoot.accept(new PrintVisitor());
+
+        ProgramNode optimized;
+        try {
+            optimized = Analyzer.analyze(astRoot);
+        } catch (SemanticAnalysisException e) {
+            System.err.println("\n" + e.getMessage());
+            System.err.println("Семантический анализ не пройден — программа не будет выполняться.");
+            return;
+        }
+
+        System.out.println("\n=== Дерево ПОСЛЕ оптимизаций: ===");
+        optimized.accept(new PrintVisitor());
+
+        System.out.println("\n=== Семантический анализ пройден успешно ===");
     }
 }
