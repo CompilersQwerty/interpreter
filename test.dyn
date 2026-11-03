@@ -1,1 +1,14 @@
-print true and false
+var unused := 999
+var arr := [1, 2, 3]
+var sum := 0
+for i in arr loop
+    sum := sum + i
+end
+if sum > 0 then
+    print "positive"
+end
+var f := func(x) is
+    return x * 2
+    print "never"
+end
+print 5 + 3, f(4)

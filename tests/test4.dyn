@@ -1,0 +1,6 @@
+var f := func() is
+    return 42
+    print "unreachable"
+    print "also unreachable"
+end
+print f()
