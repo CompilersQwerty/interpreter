@@ -3,11 +3,7 @@ package semantic;
 import tree.Interface.Node;
 
 /**
- * Диспетчеризация Node -> NodeVisitor.
- *
- * Нужна, потому что tree.Interface.Visitor возвращает void, а для оптимизаций
- * нужно возвращать новый узел (дерево иммутабельное — поля final, сеттеров нет).
- *
+ * класс, который по типу узла сам вызывает нужный visit у NodeVisitor.
  * Использование:
  *   Node optimized = NodeDispatcher.dispatch(someNode, optimizeVisitor);
  */

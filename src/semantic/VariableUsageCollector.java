@@ -12,10 +12,8 @@ import java.util.Set;
 
 /**
  * Собирает имена всех переменных, которые где-либо используются (VariableRefNode).
- * Нужен для оптимизации "removing unused variables": если имени нет в этом
- * множестве — переменная объявлена, но никогда не читается/не пишется.
- *
- * AST не модифицирует.
+ * Нужен для оптимизации removing unused variables: если имени нет в этом
+ * множестве то переменная объявлена, но никогда не читается/не пишется.
  */
 public class VariableUsageCollector implements Visitor {
 
@@ -26,7 +24,7 @@ public class VariableUsageCollector implements Visitor {
         return usedNames;
     }
 
-    // ====== Program / Block ======
+    /** Program / Block */
     @Override
     public void visit(ProgramNode node) {
         for (StatementNode s : node.getStatements()) s.accept(this);
@@ -37,7 +35,7 @@ public class VariableUsageCollector implements Visitor {
         for (StatementNode s : node.getStatements()) s.accept(this);
     }
 
-    // ====== Declarations ======
+    /** Declarations */
     @Override
     public void visit(DeclarationNode node) {
         for (VarDefNode d : node.getVariables()) d.accept(this);
@@ -45,11 +43,11 @@ public class VariableUsageCollector implements Visitor {
 
     @Override
     public void visit(VarDefNode node) {
-        // Инициализатор может использовать переменные, но имя самого VarDef — нет
+        /** Имя самого VarDef не добаввляется, добавляются только имена из инициализатора*/
         if (node.getInitialValue() != null) node.getInitialValue().accept(this);
     }
 
-    // ====== Assignment / Return / Print ======
+    /** Assignment / Return / Print */
     @Override
     public void visit(AssignmentNode node) {
         node.getTarget().accept(this);
@@ -66,7 +64,7 @@ public class VariableUsageCollector implements Visitor {
         for (ExpressionNode e : node.getExpressions()) e.accept(this);
     }
 
-    // ====== Conditions / Loops ======
+    /** Conditions / Loops */
     @Override
     public void visit(IfNode node) {
         node.getCondition().accept(this);
@@ -101,7 +99,8 @@ public class VariableUsageCollector implements Visitor {
     @Override
     public void visit(ExitNode node) {}
 
-    // ====== References ======
+    /** References */
+    /** Когда обход доходит до использования какой либо переменной (не объявления), её имя добавляется в usedNames */
     @Override
     public void visit(VariableRefNode node) {
         usedNames.add(node.getName());
@@ -129,7 +128,7 @@ public class VariableUsageCollector implements Visitor {
         node.getTupleRef().accept(this);
     }
 
-    // ====== Expressions ======
+    /** Expressions */
     @Override
     public void visit(BinaryOpNode node) {
         node.getLeft().accept(this);
@@ -169,9 +168,9 @@ public class VariableUsageCollector implements Visitor {
     }
 
     // ====== Functions ======
+    /** Functions */
     @Override
     public void visit(FuncLiteralNode node) {
-
         node.getBody().accept(this);
     }
 

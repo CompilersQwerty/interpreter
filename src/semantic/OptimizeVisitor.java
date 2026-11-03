@@ -13,10 +13,9 @@ import java.util.Set;
 
 /**
  * Оптимизации AST. Возвращает НОВОЕ дерево (исходное не модифицируется).
- *
  * Реализовано:
  *  1. Constant folding: +, -, *, /, and, or, xor, not, <, <=, >, >=, =, /=,
- *     унарные + и -, конкатенация строк "+".
+ *     унарные + и -, конкатенация строк +.
  *  2. Dead code elimination: код после return/exit в блоке отбрасывается.
  *  3. Схлопывание if (literal): if true / if false заменяются на соответствующую ветку
  *     (ветка "вклеивается" в родительский блок, а не остаётся вложенным BlockNode).
@@ -33,7 +32,7 @@ public class OptimizeVisitor implements NodeVisitor {
         this.usedVariables = usedVariables;
     }
 
-    // ====== Program / Block ======
+    /** Program / Block */
     @Override
     public Node visit(ProgramNode node) {
         List<StatementNode> out = new ArrayList<>();
@@ -51,7 +50,7 @@ public class OptimizeVisitor implements NodeVisitor {
             if (terminated) break; // Оптимизация 2
             int before = out.size();
             appendStatements(out, s);
-            // Проверяем, что последний добавленный statement — терминатор
+            /** Проверяем, что последний добавленный statement  терминатор */
             for (int i = before; i < out.size(); i++) {
                 StatementNode optimized = out.get(i);
                 if (optimized instanceof ReturnNode || optimized instanceof ExitNode) {
@@ -64,9 +63,7 @@ public class OptimizeVisitor implements NodeVisitor {
     }
 
     /**
-     * Оптимизирует statement и добавляет результат в out.
-     * Если результатом оказался BlockNode (например, схлопнувшийся if),
-     * его statements "вклеиваются" в out, а не оборачиваются в лишний BlockNode.
+     * Оптимизирует statement и добавляет результат в out (массив куда собираются оптимизированные statements, чтобы потом из них создать новый ProgramNode)
      */
     private void appendStatements(List<StatementNode> out, StatementNode s) {
         Node optimized = NodeDispatcher.dispatch(s, this);
@@ -77,22 +74,25 @@ public class OptimizeVisitor implements NodeVisitor {
         }
     }
 
-    // ====== Declarations ======
+    /** Declarations */
     @Override
     public Node visit(DeclarationNode node) {
+        /** Для оставшихся переменных после чистки */
         List<VarDefNode> defs = new ArrayList<>();
         for (VarDefNode d : node.getVariables()) {
-            // Оптимизация 4: удаление неиспользуемых переменных.
+            /** Оптимизация 4: удаление неиспользуемых переменных */
             boolean isUsed = usedVariables.contains(d.getName());
+
+            /** Безлпасно удалять только если литералы или отсутствует нинциализатор */
             boolean hasSafeInit = d.getInitialValue() == null
                     || d.getInitialValue() instanceof IntLiteralNode
                     || d.getInitialValue() instanceof RealLiteralNode
                     || d.getInitialValue() instanceof StringLiteralNode
                     || d.getInitialValue() instanceof BoolLiteralNode
                     || d.getInitialValue() instanceof NoneLiteralNode;
-
+            /** Неиспользуемую переменную не добавляем */
             if (!isUsed && hasSafeInit) {
-                continue; // выбрасываем неиспользуемую переменную
+                continue;
             }
             defs.add((VarDefNode) NodeDispatcher.dispatch(d, this));
         }
@@ -140,7 +140,7 @@ public class OptimizeVisitor implements NodeVisitor {
         return new PrintNode(out);
     }
 
-    // ====== If: Оптимизация 3 ======
+    /** If: Оптимизация 3 */
     @Override
     public Node visit(IfNode node) {
         ExpressionNode cond = (ExpressionNode) NodeDispatcher.dispatch(node.getCondition(), this);
@@ -170,7 +170,7 @@ public class OptimizeVisitor implements NodeVisitor {
         return new IfShortNode(cond, body);
     }
 
-    // ====== Loops ======
+    /** Loops */
     @Override
     public Node visit(WhileLoopNode node) {
         ExpressionNode cond = (ExpressionNode) NodeDispatcher.dispatch(node.getCondition(), this);
@@ -198,7 +198,7 @@ public class OptimizeVisitor implements NodeVisitor {
         return new ForHeaderNode(node.getVarName(), start, end);
     }
 
-    // ====== Expressions: Оптимизация 1 ======
+    /** Expressions: Оптимизация 1 */
     @Override
     public Node visit(BinaryOpNode node) {
         ExpressionNode l = (ExpressionNode) NodeDispatcher.dispatch(node.getLeft(), this);
@@ -318,7 +318,7 @@ public class OptimizeVisitor implements NodeVisitor {
         return new DotIndexAccessNode(t, node.getFieldIndex());
     }
 
-    // ====== Literals ======
+    /** Literals */
     @Override public Node visit(IntLiteralNode node)    { return node; }
     @Override public Node visit(RealLiteralNode node)   { return node; }
     @Override public Node visit(StringLiteralNode node) { return node; }
@@ -355,7 +355,7 @@ public class OptimizeVisitor implements NodeVisitor {
         return new FuncLiteralNode(node.getParameters(), body);
     }
 
-    // ====== Вспомогательные свёртки ======
+    /** Вспомогательные свёртки */
     private static Integer foldInt(String op, int a, int b) {
         switch (op) {
             case "+": return a + b;

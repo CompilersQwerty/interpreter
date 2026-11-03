@@ -28,9 +28,6 @@ public class Symbol {
         return new Symbol(name, Kind.VARIABLE, declarationNode, -1, null);
     }
 
-    public static Symbol function(String name, Node declarationNode, int paramCount) {
-        return new Symbol(name, Kind.FUNCTION, declarationNode, paramCount, null);
-    }
 
     public static Symbol loopVariable(String name, Node declarationNode) {
         return new Symbol(name, Kind.LOOP_VARIABLE, declarationNode, -1, null);

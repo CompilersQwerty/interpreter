@@ -9,7 +9,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 public class Main {
-    private static final String INPUT_FILE = "tests/test6.dyn";
+    private static final String INPUT_FILE = "tests/test10.dyn";
 
     public static void main(String[] args) {
         Path path = Paths.get(INPUT_FILE);

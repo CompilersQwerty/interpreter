@@ -31,17 +31,17 @@ public class Scope {
         }
     }
 
-    /** true, если имя уже объявлено в текущей (внутренней) области. */
+    /** true, если имя уже объявлено в текущей (внутренней) области */
     public boolean isDeclaredLocally(String name) {
         return stack.peek().symbols.containsKey(name);
     }
 
-    /** Кладёт символ в текущую область. */
+    /** Кладёт символ в текущую область */
     public void declare(Symbol symbol) {
         stack.peek().symbols.put(symbol.getName(), symbol);
     }
 
-    /** Ищет символ от внутренней области к внешним. null, если не найден. */
+    /** Ищет символ от внутренней области к внешним. null если не найден */
     public Symbol lookup(String name) {
         for (Layer layer : stack) {
             Symbol s = layer.symbols.get(name);
@@ -52,8 +52,4 @@ public class Scope {
         return null;
     }
 
-    /** Текущая глубина (для отладки). */
-    public int depth() {
-        return stack.size();
-    }
 }
