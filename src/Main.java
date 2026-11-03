@@ -22,9 +22,9 @@ public class Main {
             return;
         }
 
-        System.out.println("=== Исходный код из " + INPUT_FILE + " ===");
+        System.out.println("Исходный код из " + INPUT_FILE);
         System.out.println(code);
-        System.out.println("=== Начало парсинга ===");
+        System.out.println("Начало парсинга");
 
         Lexer lexer = new Lexer(code);
         MyLexer myLexer = new MyLexer(lexer);
@@ -45,7 +45,7 @@ public class Main {
 
         ProgramNode astRoot = (ProgramNode) myLexer.parseResult;
 
-        System.out.println("\n=== Дерево ДО семантического анализа: ===");
+        System.out.println("\nДерево ДО семантического анализа:");
         astRoot.accept(new PrintVisitor());
 
         ProgramNode optimized;
@@ -53,13 +53,13 @@ public class Main {
             optimized = Analyzer.analyze(astRoot);
         } catch (SemanticAnalysisException e) {
             System.err.println("\n" + e.getMessage());
-            System.err.println("Семантический анализ не пройден — программа не будет выполняться.");
+            System.err.println("Семантический анализ не пройден - программа не будет выполняться.");
             return;
         }
 
-        System.out.println("\n=== Дерево ПОСЛЕ оптимизаций: ===");
+        System.out.println("\nДерево ПОСЛЕ оптимизаций:");
         optimized.accept(new PrintVisitor());
 
-        System.out.println("\n=== Семантический анализ пройден успешно ===");
+        System.out.println("\nСемантический анализ пройден успешно");
     }
 }

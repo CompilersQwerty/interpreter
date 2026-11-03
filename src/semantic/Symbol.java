@@ -5,7 +5,7 @@ import tree.TypeIndicator;
 
 /**
  * Запись в таблице символов.
- * kind — что это: переменная, функция или переменная цикла.
+ * kind - это переменная, функция или переменная цикла.
  */
 public class Symbol {
     public enum Kind { VARIABLE, FUNCTION, LOOP_VARIABLE }
