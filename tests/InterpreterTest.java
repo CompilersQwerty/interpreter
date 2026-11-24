@@ -2,6 +2,7 @@ import lexer.Lexer;
 import runtime.Interpreter;
 import runtime.RuntimeError;
 import semantic.Analyzer;
+import semantic.SemanticAnalysisException;
 import tree.ProgramNode;
 import tree.Literals.IntLiteralNode;
 import tree.Statements.PrintNode;
@@ -25,8 +26,17 @@ public class InterpreterTest {
     private static String run(String source) throws Exception {
         ProgramNode program = parse(source);
         ProgramNode optimized = Analyzer.analyze(program);
+        String originalOutput = output(program);
+        String optimizedOutput = output(optimized);
+        if (!originalOutput.equals(optimizedOutput)) {
+            throw new AssertionError("Оптимизация изменила результат: " + originalOutput + " -> " + optimizedOutput);
+        }
+        return optimizedOutput;
+    }
+
+    private static String output(ProgramNode program) {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-        new Interpreter(new PrintStream(bytes, true, StandardCharsets.UTF_8)).run(optimized);
+        new Interpreter(new PrintStream(bytes, true, StandardCharsets.UTF_8)).run(program);
         return bytes.toString(StandardCharsets.UTF_8).replace("\r\n", "\n");
     }
 
@@ -46,6 +56,16 @@ public class InterpreterTest {
             throw new AssertionError("Неверная ошибка: " + error.getMessage());
         }
         throw new AssertionError("Ожидалась ошибка: " + fragment);
+    }
+
+    private static void checkSemanticError(String source, String fragment) throws Exception {
+        try {
+            Analyzer.analyze(parse(source));
+        } catch (SemanticAnalysisException error) {
+            if (error.getMessage().contains(fragment)) return;
+            throw new AssertionError("Неверная семантическая ошибка: " + error.getMessage());
+        }
+        throw new AssertionError("Ожидалась семантическая ошибка: " + fragment);
     }
 
     private static void checkOptimization() throws Exception {
@@ -77,6 +97,7 @@ public class InterpreterTest {
         checkError("print 1 and true", "логическое значение");
         checkError("exit", "exit вне цикла");
         checkError("var f := func() is\n exit\n end\n loop\n print f()\n end", "exit вне цикла");
+        checkSemanticError("loop\n var f := func() is\n exit\n end\n print f()\n end", "exit вне цикла");
         System.out.println("Interpreter tests passed");
     }
 }
