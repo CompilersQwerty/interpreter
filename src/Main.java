@@ -49,17 +49,15 @@ public class Main {
         }
 
         ProgramNode astRoot = (ProgramNode) myLexer.parseResult;
-
+        ProgramNode optimized;
         try {
-            Analyzer.analyze(astRoot);
+            optimized = Analyzer.analyze(astRoot);
         } catch (SemanticAnalysisException e) {
             System.err.println(e.getMessage());
             return 1;
         }
-        // Оптимизатор может раскрывать блоки if и менять их область видимости.
-        // Выполняем проверенное исходное дерево, сохраняя семантику замыканий.
         try {
-            new Interpreter(System.out).run(astRoot);
+            new Interpreter(System.out).run(optimized);
         } catch (RuntimeError e) {
             System.err.println("Ошибка выполнения: " + e.getMessage());
             return 1;

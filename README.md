@@ -39,11 +39,10 @@ Where test.dyn is the name of the file containing the code.
 
 ## AST interpreter
 
-`Main` now reads a `.dyn` file, builds its AST, runs the existing semantic
-checks, and executes the original AST. Running the original tree preserves
-block scopes and lexical closures; the optimizer currently flattens some
-blocks, which can change those scopes. Without an argument, `Main` runs
-`tests/test10.dyn`.
+`Main` reads a `.dyn` file, builds its AST, checks semantics, optimizes the
+AST, and executes the optimized tree. The optimizer keeps conditional block
+scopes intact so lexical closures retain their meaning. Without an argument,
+`Main` runs `tests/test10.dyn`.
 
 ```bash
 javac -encoding UTF-8 -d out src/*.java src/lexer/*.java src/tree/*.java src/tree/*/*.java src/semantic/*.java src/runtime/*.java

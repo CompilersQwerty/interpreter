@@ -3,6 +3,8 @@ import runtime.Interpreter;
 import runtime.RuntimeError;
 import semantic.Analyzer;
 import tree.ProgramNode;
+import tree.Literals.IntLiteralNode;
+import tree.Statements.PrintNode;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -22,9 +24,9 @@ public class InterpreterTest {
 
     private static String run(String source) throws Exception {
         ProgramNode program = parse(source);
-        Analyzer.analyze(program);
+        ProgramNode optimized = Analyzer.analyze(program);
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-        new Interpreter(new PrintStream(bytes, true, StandardCharsets.UTF_8)).run(program);
+        new Interpreter(new PrintStream(bytes, true, StandardCharsets.UTF_8)).run(optimized);
         return bytes.toString(StandardCharsets.UTF_8).replace("\r\n", "\n");
     }
 
@@ -46,7 +48,19 @@ public class InterpreterTest {
         throw new AssertionError("Ожидалась ошибка: " + fragment);
     }
 
+    private static void checkOptimization() throws Exception {
+        ProgramNode original = parse("print 5 + 3");
+        ProgramNode optimized = Analyzer.analyze(original);
+        if (optimized == original ||
+                !(optimized.getStatements().get(0) instanceof PrintNode print) ||
+                !(print.getExpressions().get(0) instanceof IntLiteralNode value) ||
+                value.getValue() != 8) {
+            throw new AssertionError("Свёртка констант не попала в исполняемое AST");
+        }
+    }
+
     public static void main(String[] args) throws Exception {
+        checkOptimization();
         checkFile("tests/test1.dyn", "false\n");
         checkFile("tests/test2.dyn", "8\n6\n14\n4\ntrue\ntrue\n");
         checkFile("tests/test3.dyn", "-5\nfalse\nabcdef\n7.5\n");
@@ -58,6 +72,7 @@ public class InterpreterTest {
         checkFile("tests/runtime_tuple.dyn", "1 2.7 raw\n99 true\n1 9 9\n50 true\n");
         checkFile("tests/runtime_loops.dyn", "15\n3\n1 2 3\n");
         checkFile("tests/runtime_syntax.dyn", "not int\nshort\n16\n-15\n");
+        checkFile("tests/runtime_optimization.dyn", "20\n10\n30\n10\n-4\nfalse\n40\n");
         checkError("print 1 / 0", "Деление на ноль");
         checkError("print 1 and true", "логическое значение");
         checkError("exit", "exit вне цикла");
