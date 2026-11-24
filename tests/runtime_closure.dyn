@@ -1,0 +1,21 @@
+var make_counter := func() is
+    var count := 0
+    return func() is
+        count := count + 1
+        return count
+    end
+end
+var first := make_counter()
+var second := make_counter()
+print first(), first(), second()
+
+var square := func(x) => x * x
+print square(6)
+
+var x := 10
+var add_x := func(y) => x + y
+var call_with_shadow := func() is
+    var x := 100
+    return add_x(2)
+end
+print call_with_shadow()

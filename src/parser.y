@@ -43,6 +43,7 @@
 %token TYPE_ARRAY 26
 %token TYPE_TUPLE 27
 %token TYPE_FUNC 28
+%token END_ARROW 29
 %token <Object> IDENT 30
 %token <Object> INT_LIT 31
 %token <Object> REAL_LIT 32
@@ -184,10 +185,14 @@ if_stmt
       { $$ = new IfNode(Parser.<ExpressionNode>cast($2), Parser.<BlockNode>cast($4), null); }
     | IF expression THEN body ELSE body END
       { $$ = new IfNode(Parser.<ExpressionNode>cast($2), Parser.<BlockNode>cast($4), Parser.<BlockNode>cast($6)); }
+    | IF expression body ELSE body END
+      { $$ = new IfNode(Parser.<ExpressionNode>cast($2), Parser.<BlockNode>cast($3), Parser.<BlockNode>cast($5)); }
     ;
 
 ifshort_stmt
     : IF expression ARROW body
+      { $$ = new IfShortNode(Parser.<ExpressionNode>cast($2), Parser.<BlockNode>cast($4)); }
+    | IF expression ARROW body END_ARROW
       { $$ = new IfShortNode(Parser.<ExpressionNode>cast($2), Parser.<BlockNode>cast($4)); }
     ;
 
@@ -290,11 +295,11 @@ unary
       { $$ = $1; }
     | reference IS type_indicator
       { $$ = new IsTypeNode(Parser.<ReferenceNode>cast($1), Parser.<TypeIndicator>cast($3)); }
-    | PLUS primary   %prec UPLUS
+    | PLUS unary   %prec UPLUS
       { $$ = new UnaryOpNode("+", Parser.<ExpressionNode>cast($2)); }
-    | MINUS primary  %prec UMINUS
+    | MINUS unary  %prec UMINUS
       { $$ = new UnaryOpNode("-", Parser.<ExpressionNode>cast($2)); }
-    | NOT primary
+    | NOT unary
       { $$ = new UnaryOpNode("not", Parser.<ExpressionNode>cast($2)); }
     ;
 
@@ -388,6 +393,8 @@ param_list
 func_body
     : ARROW expression
       { $$ = new FuncBodyExprNode(Parser.<ExpressionNode>cast($2)); }
+    | ARROW expression END_ARROW
+      { $$ = new FuncBodyExprNode(Parser.<ExpressionNode>cast($2)); }
     | IS body END
       { $$ = new FuncBodyBlockNode(Parser.<BlockNode>cast($2)); }
     ;
@@ -397,6 +404,7 @@ type_indicator
     | TYPE_REAL    { $$ = TypeIndicator.REAL; }
     | TYPE_BOOL    { $$ = TypeIndicator.BOOL; }
     | TYPE_STRING  { $$ = TypeIndicator.STRING; }
+    | NONE         { $$ = TypeIndicator.NONE; }
     | TYPE_ARRAY   { $$ = TypeIndicator.ARRAY; }
     | TYPE_TUPLE   { $$ = TypeIndicator.TUPLE; }
     | LBRACK RBRACK { $$ = TypeIndicator.ARRAY; }

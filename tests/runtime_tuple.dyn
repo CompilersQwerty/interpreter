@@ -1,0 +1,10 @@
+var p := {a := 1, b := 2.7, "raw"}
+print p.a, p.b, p.3
+var q := p + {c := 99}
+print q.c, q is {}
+var changed := p + {a := 9}
+print p.a, changed.a, changed.1
+
+var arr := []
+arr[100] := 50
+print arr[100], arr[1] is none

@@ -36,3 +36,31 @@ java -cp out Main test.dyn
 он создаст (обновит) файл Parser.java в соответсвии с 'parser.y'
 потом просто запускаем проект, он выведет дерево для програмы 'test.dyn' - INPUT_FILE  из Main
 Where test.dyn is the name of the file containing the code.
+
+## AST interpreter
+
+`Main` now reads a `.dyn` file, builds its AST, runs the existing semantic
+checks, and executes the original AST. Running the original tree preserves
+block scopes and lexical closures; the optimizer currently flattens some
+blocks, which can change those scopes. Without an argument, `Main` runs
+`tests/test10.dyn`.
+
+```bash
+javac -encoding UTF-8 -d out src/*.java src/lexer/*.java src/tree/*.java src/tree/*/*.java src/semantic/*.java src/runtime/*.java
+java -cp out Main tests/runtime_closure.dyn
+javac -encoding UTF-8 -cp out -d out tests/InterpreterTest.java
+java -cp out InterpreterTest
+```
+
+The interpreter supports variables, arrays with one-based sparse indices,
+tuples with named and positional fields, arithmetic, type checks, conditions,
+loops, functions, recursion, and lexical closures. Expression-bodied functions
+(`func(x) => x * x`) return the expression's value. Block-bodied functions
+(`func(x) is ... end`) return a value with `return`; otherwise they return
+`none`. The supplied language has no separate `pure` keyword or purity rule.
+Short `if` and expression-bodied `func` may also end with `end` on the same
+line as `=>`. The parser accepts the test corpus's `if not x is int` form
+without `then`.
+
+`src/Parser.java` is generated from `src/parser.y`. After changing the grammar,
+regenerate it with `bison --language=java parser.y` from the `src` directory.

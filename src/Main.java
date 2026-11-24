@@ -1,33 +1,38 @@
 import lexer.Lexer;
+import lexer.LexerException;
 import tree.ProgramNode;
-import tree.PrintVisitor;
 import semantic.Analyzer;
 import semantic.SemanticAnalysisException;
+import runtime.Interpreter;
+import runtime.RuntimeError;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
 public class Main {
-    private static final String INPUT_FILE = "tests/test10.dyn";
-
     public static void main(String[] args) {
-        Path path = Paths.get(INPUT_FILE);
+        System.exit(run(args));
+    }
+
+    static int run(String[] args) {
+        String inputFile = args.length > 0 ? args[0] : "tests/test10.dyn";
+        Path path = Paths.get(inputFile);
         String code;
         try {
             code = Files.readString(path);
         } catch (java.io.IOException e) {
-            System.err.println("Ошибка чтения файла '" + INPUT_FILE + "': " + e.getMessage());
-            System.err.println("Убедись, что файл лежит в корне проекта (рядом с папкой src).");
-            return;
+            System.err.println("Ошибка чтения файла '" + inputFile + "': " + e.getMessage());
+            return 1;
         }
 
-        System.out.println("Исходный код из " + INPUT_FILE);
-        System.out.println(code);
-        System.out.println("Начало парсинга");
-
-        Lexer lexer = new Lexer(code);
-        MyLexer myLexer = new MyLexer(lexer);
+        MyLexer myLexer;
+        try {
+            myLexer = new MyLexer(new Lexer(code));
+        } catch (LexerException e) {
+            System.err.println("Ошибка лексического анализа: " + e.getMessage());
+            return 1;
+        }
         Parser parser = new Parser(myLexer);
 
         boolean success;
@@ -35,31 +40,30 @@ public class Main {
             success = parser.parse();
         } catch (java.io.IOException e) {
             System.err.println("Ошибка при парсинге: " + e.getMessage());
-            return;
+            return 1;
         }
 
         if (!success || !(myLexer.parseResult instanceof ProgramNode)) {
-            System.out.println("Ошибка парсинга");
-            return;
+            System.err.println("Ошибка парсинга");
+            return 1;
         }
 
         ProgramNode astRoot = (ProgramNode) myLexer.parseResult;
 
-        System.out.println("\nДерево ДО семантического анализа:");
-        astRoot.accept(new PrintVisitor());
-
-        ProgramNode optimized;
         try {
-            optimized = Analyzer.analyze(astRoot);
+            Analyzer.analyze(astRoot);
         } catch (SemanticAnalysisException e) {
-            System.err.println("\n" + e.getMessage());
-            System.err.println("Семантический анализ не пройден - программа не будет выполняться.");
-            return;
+            System.err.println(e.getMessage());
+            return 1;
         }
-
-        System.out.println("\nДерево ПОСЛЕ оптимизаций:");
-        optimized.accept(new PrintVisitor());
-
-        System.out.println("\nСемантический анализ пройден успешно");
+        // Оптимизатор может раскрывать блоки if и менять их область видимости.
+        // Выполняем проверенное исходное дерево, сохраняя семантику замыканий.
+        try {
+            new Interpreter(System.out).run(astRoot);
+        } catch (RuntimeError e) {
+            System.err.println("Ошибка выполнения: " + e.getMessage());
+            return 1;
+        }
+        return 0;
     }
 }
