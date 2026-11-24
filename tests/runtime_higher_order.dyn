@@ -1,0 +1,10 @@
+var increment := func(x) => x + 1
+var apply_twice := func(f, x) => f(f(x))
+print apply_twice(increment, 5)
+
+var make_adder := func(delta) => func(value) => value + delta
+var add_three := make_adder(3)
+print add_three(9)
+
+var operations := {next := increment}
+print operations.next(4)

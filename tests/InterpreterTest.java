@@ -54,6 +54,7 @@ public class InterpreterTest {
         checkFile("tests/test5.dyn", "hello\nworld\n");
         checkFile("tests/test10.dyn", "positive\n8 8\n");
         checkFile("tests/runtime_closure.dyn", "1 2 1\n36\n12\n");
+        checkFile("tests/runtime_higher_order.dyn", "7\n12\n5\n");
         checkFile("tests/runtime_tuple.dyn", "1 2.7 raw\n99 true\n1 9 9\n50 true\n");
         checkFile("tests/runtime_loops.dyn", "15\n3\n1 2 3\n");
         checkFile("tests/runtime_syntax.dyn", "not int\nshort\n16\n-15\n");

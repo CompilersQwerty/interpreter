@@ -54,10 +54,12 @@ java -cp out InterpreterTest
 
 The interpreter supports variables, arrays with one-based sparse indices,
 tuples with named and positional fields, arithmetic, type checks, conditions,
-loops, functions, recursion, and lexical closures. Expression-bodied functions
+loops, recursion, higher-order functions, and lexical closures. Functions can
+be passed as arguments, returned from other functions, and stored in tuples.
+Expression-bodied functions
 (`func(x) => x * x`) return the expression's value. Block-bodied functions
 (`func(x) is ... end`) return a value with `return`; otherwise they return
-`none`. The supplied language has no separate `pure` keyword or purity rule.
+`none`.
 Short `if` and expression-bodied `func` may also end with `end` on the same
 line as `=>`. The parser accepts the test corpus's `if not x is int` form
 without `then`.
