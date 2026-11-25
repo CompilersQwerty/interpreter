@@ -1,9 +1,7 @@
-if true then
-    print "hello"
-end
+var n := 42
 
-if false then
-    print "nope"
-else
-    print "world"
-end
+if n = 42 => print "the answer"
+
+var found := false
+if found => print "won't print" end
+print "after check"

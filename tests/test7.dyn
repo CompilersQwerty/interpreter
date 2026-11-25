@@ -1,1 +1,14 @@
-return 5
+var t := []
+t[1] := 10
+t[5] := 50
+t[100] := 100
+
+var arr := [1, 2, 3, 4, 5]
+var sum := 0
+for x in arr loop
+    sum := sum + x
+end
+
+print sum      // 15
+print t[5]     // 50
+print arr is []   // true (тип "массив")

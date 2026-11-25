@@ -1,14 +1,19 @@
-var unused := 999
-var arr := [1, 2, 3]
-var sum := 0
-for i in arr loop
-    sum := sum + i
+
+var x := "text"
+if x is int and x > 5 then
+    print "hmm"
+else
+    print "normalna"
 end
-if sum > 0 then
-    print "positive"
+if not x is int
+    print "x not int"
+else
+    print "x is int"
 end
-var f := func(x) is
-    return x * 2
-    print "never"
+
+var k := 86
+if k < 50 or k > 75 then
+    print "aga"
+else 
+    print "nea"
 end
-print 5 + 3, f(4)

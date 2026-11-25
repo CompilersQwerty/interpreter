@@ -1,4 +1,6 @@
-print -5
-print not true
-print "abc" + "def"
-print 3 + 4.5
+var first := "Hello"
+var second := "World"
+var phrase := first + ", " + second + "!"
+
+print phrase        // Hello, World!
+print phrase is string   // true

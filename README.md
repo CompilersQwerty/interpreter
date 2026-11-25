@@ -26,7 +26,7 @@ java -cp out Main tests/runtime_higher_order.dyn
 mkdir -p out
 javac --release 17 -encoding UTF-8 -d out $(find src -name '*.java') tests/InterpreterTest.java
 java -cp out InterpreterTest
-java -cp out Main tests/runtime_higher_order.dyn
+java -cp out Main tests/test1test14.dyn
 ```
 
 `Main` принимает путь к `.dyn` файлу. Без аргумента запускается

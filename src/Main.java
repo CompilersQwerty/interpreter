@@ -16,7 +16,7 @@ public class Main {
     }
 
     static int run(String[] args) {
-        String inputFile = args.length > 0 ? args[0] : "tests/test10.dyn";
+        String inputFile = args.length > 0 ? args[0] : "tests/test17.dyn";
         Path path = Paths.get(inputFile);
         String code;
         try {

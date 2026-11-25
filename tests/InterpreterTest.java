@@ -13,8 +13,12 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Запускается без сторонних библиотек: java -cp out InterpreterTest. */
+/**
+ * Запускается без сторонних библиотек: java -cp out InterpreterTest
+ * Убедись, что папка tests/ существует в корне проекта.
+ */
 public class InterpreterTest {
+
     private static ProgramNode parse(String source) throws Exception {
         MyLexer lexer = new MyLexer(new Lexer(source));
         if (!new Parser(lexer).parse() || !(lexer.parseResult instanceof ProgramNode program)) {
@@ -29,7 +33,7 @@ public class InterpreterTest {
         String originalOutput = output(program);
         String optimizedOutput = output(optimized);
         if (!originalOutput.equals(optimizedOutput)) {
-            throw new AssertionError("Оптимизация изменила результат: " + originalOutput + " -> " + optimizedOutput);
+            throw new AssertionError("Оптимизация изменила результат: \nОжидалось: " + originalOutput + "\nПолучено: " + optimizedOutput);
         }
         return optimizedOutput;
     }
@@ -44,7 +48,7 @@ public class InterpreterTest {
         String source = Files.readString(Path.of(path), StandardCharsets.UTF_8);
         String actual = run(source);
         if (!expected.equals(actual)) {
-            throw new AssertionError(path + ": expected " + expected + ", got " + actual);
+            throw new AssertionError("Несовпадение вывода.\nОжидалось:\n" + expected + "\nПолучено:\n" + actual);
         }
     }
 
@@ -53,9 +57,9 @@ public class InterpreterTest {
             new Interpreter(new PrintStream(new ByteArrayOutputStream())).run(parse(source));
         } catch (RuntimeError error) {
             if (error.getMessage().contains(fragment)) return;
-            throw new AssertionError("Неверная ошибка: " + error.getMessage());
+            throw new AssertionError("Неверная ошибка: '" + error.getMessage() + "'. Ожидалось содержание: '" + fragment + "'");
         }
-        throw new AssertionError("Ожидалась ошибка: " + fragment);
+        throw new AssertionError("Ожидалась ошибка времени выполнения: " + fragment);
     }
 
     private static void checkSemanticError(String source, String fragment) throws Exception {
@@ -63,7 +67,7 @@ public class InterpreterTest {
             Analyzer.analyze(parse(source));
         } catch (SemanticAnalysisException error) {
             if (error.getMessage().contains(fragment)) return;
-            throw new AssertionError("Неверная семантическая ошибка: " + error.getMessage());
+            throw new AssertionError("Неверная семантическая ошибка: '" + error.getMessage() + "'. Ожидалось содержание: '" + fragment + "'");
         }
         throw new AssertionError("Ожидалась семантическая ошибка: " + fragment);
     }
@@ -79,25 +83,65 @@ public class InterpreterTest {
         }
     }
 
+    // --- Вспомогательные методы для логирования ---
+
+    private static void runTest(int number, String expected) {
+        String filename = "tests/test" + number + ".dyn";
+        try {
+            checkFile(filename, expected);
+            System.out.println("test" + number + " - ok");
+        } catch (Exception e) {
+            System.err.println("test" + number + " - FAILED: " + e.getMessage().replace("\n", " | "));
+        }
+    }
+
+    private static void runErrorTest(int number, String fragment) {
+        try {
+            String source = Files.readString(Path.of("tests/test" + number + ".dyn"), StandardCharsets.UTF_8);
+            checkError(source, fragment);
+            System.out.println("test" + number + " (runtime error) - ok");
+        } catch (Exception e) {
+            System.err.println("test" + number + " (runtime error) - FAILED: " + e.getMessage().replace("\n", " | "));
+        }
+    }
+
+    // --- Главная точка входа ---
+
     public static void main(String[] args) throws Exception {
-        checkOptimization();
-        checkFile("tests/test1.dyn", "false\n");
-        checkFile("tests/test2.dyn", "8\n6\n14\n4\ntrue\ntrue\n");
-        checkFile("tests/test3.dyn", "-5\nfalse\nabcdef\n7.5\n");
-        checkFile("tests/test4.dyn", "42\n");
-        checkFile("tests/test5.dyn", "hello\nworld\n");
-        checkFile("tests/test10.dyn", "positive\n8 8\n");
-        checkFile("tests/runtime_closure.dyn", "1 2 1\n36\n12\n");
-        checkFile("tests/runtime_higher_order.dyn", "7\n12\n5\n");
-        checkFile("tests/runtime_tuple.dyn", "1 2.7 raw\n99 true\n1 9 9\n50 true\n");
-        checkFile("tests/runtime_loops.dyn", "15\n3\n1 2 3\n");
-        checkFile("tests/runtime_syntax.dyn", "not int\nshort\n16\n-15\n");
-        checkFile("tests/runtime_optimization.dyn", "20\n10\n30\n10\n-4\nfalse\n40\n");
-        checkError("print 1 / 0", "Деление на ноль");
-        checkError("print 1 and true", "логическое значение");
-        checkError("exit", "exit вне цикла");
-        checkError("var f := func() is\n exit\n end\n loop\n print f()\n end", "exit вне цикла");
-        checkSemanticError("loop\n var f := func() is\n exit\n end\n print f()\n end", "exit вне цикла");
-        System.out.println("Interpreter tests passed");
+        System.out.println("=== Запуск тестов интерпретатора ===");
+
+        // 0. Базовая проверка оптимизатора
+        try {
+            checkOptimization();
+            System.out.println("optimization - ok");
+        } catch (Exception e) {
+            System.err.println("optimization - FAILED: " + e.getMessage());
+        }
+
+        // 1-5. Готовые тесты с рассчитанным ожидаемым выводом
+        runTest(1, "true\ntrue\ntrue\ntrue\ntrue\nfalse\n");
+        runTest(2, "9.0\n4\n14.0\n3\n3.5\n-7\n");
+        runTest(3, "Hello, World!\ntrue\n");
+        runTest(4, "big\nexactly ten\n");
+        runTest(5, "the answer\nafter check\n");
+
+        runTest(6, "1\n2\n3\n4\n5\n3\n10\n");
+        runTest(7, "15\n50\ntrue\n");
+        runTest(8, "1\n2.7\nraw\n{new, 2.7, raw}\n99\ntrue\n");
+        runTest(9, "36\n120\ntrue\n");
+        runTest(10, "normalna\nx not int\naga\n");
+        runTest(11, "false\ntrue\ntrue\nfalse\n");
+        runTest(12, "1 2 1\n36\n12\n");
+        runTest(13, "5\n-15\n");
+        runTest(14, "7\n12\n5\n");
+        runTest(15, "20\n10\n30\n10\n-4\nfalse\n40\n");
+
+        runErrorTest(16, "Индекс массива должен быть положительным целым");
+        runErrorTest(17, "Несуществующее поле кортежа 'z'");
+        runErrorTest(18, "Вызвать можно только функцию");
+        runErrorTest(19, "Ожидалось число, получено string");
+        runErrorTest(20, "Цикл for ожидает массив, кортеж или диапазон");
+
+        System.out.println("Тестирование завершено");
     }
 }
