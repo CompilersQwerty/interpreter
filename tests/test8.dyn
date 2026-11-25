@@ -1,1 +1,12 @@
-print x
+var p := {a := 1, b := 2.7, "raw"}
+
+print p.a       // 1
+print p.b       // 2.7
+print p.3       // raw
+p.a := "new"
+print p
+
+var q := p + {c := 99}
+print q.c       // 99
+print q is {}   // true
+

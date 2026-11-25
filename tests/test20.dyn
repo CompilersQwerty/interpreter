@@ -1,0 +1,4 @@
+var limit := 10
+for i in limit loop
+    print i
+end

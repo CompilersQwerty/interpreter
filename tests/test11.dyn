@@ -1,0 +1,4 @@
+print true xor true //false
+print true xor false //true
+print false xor true //true
+print false xor false //false

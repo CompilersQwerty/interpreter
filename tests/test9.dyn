@@ -1,2 +1,16 @@
-var a := 1
-var a := 2
+
+var square := func(x) => x * x end
+print square(6)     // 36
+
+//recursive function
+var fact
+fact := func(n) is
+    if n <= 1 then
+        return 1
+    else
+        return n * fact(n - 1)
+    end
+end
+
+print fact(5)       // 120
+print square is func   // true

@@ -1,6 +1,9 @@
-print 5 + 3
-print 10 - 4
-print 2 * 7
-print 20 / 5
-print 3 < 5
-print 5 = 5
+var i := 7
+var r := 2.0
+
+print i + r     // 9.0  (Integer + Real -> Real)
+print i - 3     // 4
+print i * r     // 14.0
+print i / 2     // 3    (Integer / Integer -> rounding down)
+print i / r     // 3.5
+print -i        // -7

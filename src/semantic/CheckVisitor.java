@@ -272,10 +272,16 @@ public class CheckVisitor implements Visitor {
                 scope.declare(Symbol.variable(p, node));
             }
         }
+        int enclosingLoopDepth = loopDepth;
+        loopDepth = 0; // exit внутри функции не может завершить цикл вызывающего кода
         funcDepth++;
-        node.getBody().accept(this);
-        funcDepth--;
-        scope.pop();
+        try {
+            node.getBody().accept(this);
+        } finally {
+            funcDepth--;
+            loopDepth = enclosingLoopDepth;
+            scope.pop();
+        }
     }
 
     @Override

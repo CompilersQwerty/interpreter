@@ -1,6 +1,11 @@
-var f := func() is
-    return 42
-    print "unreachable"
-    print "also unreachable"
+var x := 10
+
+if x > 5 then
+    print "big"
+else
+    print "small"
 end
-print f()
+
+if x = 10 then
+    print "exactly ten"
+end

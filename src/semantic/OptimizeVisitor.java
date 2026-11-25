@@ -17,8 +17,7 @@ import java.util.Set;
  *  1. Constant folding: +, -, *, /, and, or, xor, not, <, <=, >, >=, =, /=,
  *     унарные + и -, конкатенация строк +.
  *  2. Dead code elimination: код после return/exit в блоке отбрасывается.
- *  3. Схлопывание if (literal): if true / if false заменяются на соответствующую ветку
- *     (ветка "вклеивается" в родительский блок, а не остаётся вложенным BlockNode).
+ *  3. Схлопывание if (literal) с сохранением области видимости выбранного блока.
  *  4. Удаление неиспользуемых переменных: VarDefNode, имя которого не встречается
  *     в usedVariables, выкидывается — но только если инициализатор безопасен
  *     (null или литерал). Если инициализатор — вызов функции, переменная остаётся,
@@ -62,13 +61,13 @@ public class OptimizeVisitor implements NodeVisitor {
         return new BlockNode(out);
     }
 
-    /**
-     * Оптимизирует statement и добавляет результат в out (массив куда собираются оптимизированные statements, чтобы потом из них создать новый ProgramNode)
-     */
+    /** Оптимизирует оператор. Непустой блок нельзя вклеивать в родительский scope. */
     private void appendStatements(List<StatementNode> out, StatementNode s) {
         Node optimized = NodeDispatcher.dispatch(s, this);
         if (optimized instanceof BlockNode block) {
-            out.addAll(block.getStatements());
+            if (!block.getStatements().isEmpty()) {
+                throw new IllegalStateException("Оптимизатор не может раскрыть непустой блок");
+            }
         } else {
             out.add((StatementNode) optimized);
         }
@@ -146,9 +145,11 @@ public class OptimizeVisitor implements NodeVisitor {
         ExpressionNode cond = (ExpressionNode) NodeDispatcher.dispatch(node.getCondition(), this);
         if (cond instanceof BoolLiteralNode b) {
             if (b.getValue()) {
-                return NodeDispatcher.dispatch(node.getThenBody(), this);
+                BlockNode chosen = (BlockNode) NodeDispatcher.dispatch(node.getThenBody(), this);
+                return new IfNode(cond, chosen, null);
             } else if (node.getElseBody() != null) {
-                return NodeDispatcher.dispatch(node.getElseBody(), this);
+                BlockNode chosen = (BlockNode) NodeDispatcher.dispatch(node.getElseBody(), this);
+                return new IfNode(new BoolLiteralNode(true), chosen, null);
             } else {
                 return new BlockNode(new ArrayList<>());
             }
@@ -361,7 +362,7 @@ public class OptimizeVisitor implements NodeVisitor {
             case "+": return a + b;
             case "-": return a - b;
             case "*": return a * b;
-            case "/": return b == 0 ? null : a / b;
+            case "/": return b == 0 ? null : Math.floorDiv(a, b);
             default:  return null;
         }
     }

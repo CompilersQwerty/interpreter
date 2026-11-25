@@ -1,0 +1,27 @@
+var x := 10
+if true then
+    var x := 20
+    print x
+end
+print x
+
+if false then
+    print 0
+else
+    var x := 30
+    print x
+end
+print x
+
+print -7 / 2
+print false and (1 / 0 = 0)
+
+var maker := func() is
+    var value := 10
+    if true then
+        var value := 40
+        return func() => value
+    end
+end
+var captured := maker()
+print captured()

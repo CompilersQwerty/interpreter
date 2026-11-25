@@ -1,1 +1,12 @@
-print true and false
+var a
+var b := 5
+var c := 3.14
+var d := "hello"
+var e := true
+
+print a is none    // true — was not initialized => none
+print b is int      // true
+print c is real     // true
+print d is string   // true
+print e is bool    // true
+print e is string  //false
