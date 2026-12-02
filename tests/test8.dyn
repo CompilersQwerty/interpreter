@@ -10,3 +10,5 @@ var q := p + {c := 99}
 print q.c       // 99
 print q is {}   // true
 
+var t := {q, p}
+print t.1.c

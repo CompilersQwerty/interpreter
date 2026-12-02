@@ -1,0 +1,23 @@
+var people := [
+    {name := "Alice", age := 30},
+    {name := "Bob", age := 25},
+    {name := "Carol", age := 35} ]
+
+var find_oldest := func(arr) is
+    var oldest := arr[1]
+    for i in 2..3 loop
+        if arr[i].age > oldest.age then
+            oldest := arr[i]
+        end
+    end
+    return oldest
+end
+var oldest := find_oldest(people)
+print oldest.name
+print oldest.age
+
+for p in people loop
+    if p.age >= 30 then
+        print p.name + " is senior"
+    end
+end

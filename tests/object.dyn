@@ -1,0 +1,26 @@
+var make_counter := func() is
+    var value := 0
+    return {
+        inc := func() is
+            value := value + 1
+            return value
+        end,
+        dec := func() is
+            value := value - 1
+            return value
+        end,
+        get := func() => value end,
+        reset := func() is
+            value := 0
+        end
+    }
+end
+
+var c := make_counter()
+print c.inc()
+print c.inc()
+print c.inc()
+print c.dec()
+print c.get()
+var ignored := c.reset()
+print c.get()

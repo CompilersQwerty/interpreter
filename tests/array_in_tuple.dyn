@@ -1,0 +1,24 @@
+var company := [
+    {dept := "dev", salaries := [100, 120, 80]},
+    {dept := "qa", salaries := [70, 90]},
+    {dept := "ops", salaries := [60, 65, 75, 200]} ]
+
+var sum := func(arr) is
+    var s := 0
+    for x in arr loop
+        s := s + x
+    end
+    return s
+end
+
+var best_dept := ""
+var best_total := 0
+for d in company loop
+    var total := sum(d.salaries)
+    print d.dept, total
+    if total > best_total then
+        best_dept := d.dept
+        best_total := total
+    end
+end
+print best_dept, best_total

@@ -1,0 +1,9 @@
+var arr := [1, 2, 3]
+
+var touch := func(a) is
+    a[2] := 42
+    return a[2]
+end
+
+print touch(arr)
+print arr[2]

@@ -1,0 +1,32 @@
+var map := func(arr, f) is
+    var result := []
+    var i := 1
+    for x in arr loop
+        result[i] := f(x)
+        i := i + 1
+    end
+    return result
+end
+
+var filter := func(arr, pred) is
+    var result := []
+    var i := 1
+    for x in arr loop
+        if pred(x) then
+            result[i] := x
+            i := i + 1
+        end
+    end
+    return result
+end
+
+var numbers := [1, 2, 3, 4, 5]
+var doubled := map(numbers, func(x) => x * 2 end)
+var evens := filter(numbers, func(x) => x / 2 * 2 = x end)
+
+for x in doubled loop
+    print x
+end
+for x in evens loop
+    print x
+end

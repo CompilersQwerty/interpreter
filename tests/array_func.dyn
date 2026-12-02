@@ -1,0 +1,15 @@
+var ops := [
+    {name := "double", f := func(x) => x * 2 end},
+    {name := "inc", f := func(x) => x + 1 end},
+    {name := "square", f := func(x) => x * x end} ]
+
+var apply_all := func(arr, x) is
+    var result := x
+    for op in arr loop
+        result := op.f(result)
+    end
+    return result
+end
+
+print apply_all(ops, 3)
+print apply_all(ops, 5)

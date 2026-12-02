@@ -1,0 +1,21 @@
+var make_fib := func() is
+    var cache := []
+    cache[1] := 1
+    cache[2] := 1
+
+    var fib := func(n) is
+        if cache[n] is int then
+            return cache[n]
+        end
+        var result := fib(n - 1) + fib(n - 2)
+        cache[n] := result
+        return result
+    end
+
+    return fib
+end
+
+var fib := make_fib()
+print fib(10)
+print fib(15)
+print fib(20)

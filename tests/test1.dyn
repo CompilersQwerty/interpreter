@@ -9,4 +9,4 @@ print b is int      // true
 print c is real     // true
 print d is string   // true
 print e is bool    // true
-print e is string  //false
+print e is string  // false
